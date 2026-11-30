@@ -4,6 +4,7 @@ const express = require('express');
 const helmet = require('helmet');
 const { createClient } = require('@supabase/supabase-js');
 const { verifyTelegramInitData } = require('./telegram-auth');
+const { createAttachmentRouter } = require('./attachment-routes');
 
 const required = ['TELEGRAM_BOT_TOKEN','SUPABASE_URL','SUPABASE_SERVICE_ROLE_KEY'];
 const missing = required.filter((key) => !process.env[key]);
@@ -51,12 +52,13 @@ function cleanTask(body,partial) {
   }
   return out;
 }
+app.use('/api',createAttachmentRouter(supabase,requireTelegram));
 app.get('/api/health',(_req,res) => res.json({ok:true,app:'oge'}));
 app.get('/api/auth/me',requireTelegram,(req,res) => res.json({user:req.telegramUser}));
 
 app.get('/api/tasks',requireTelegram,async(req,res,next) => {
   try {
-    let query = supabase.from('tasks').select('*,task_links(*)')
+    let query = supabase.from('tasks').select('*,task_links(*),task_attachments(*)')
       .eq('telegram_user_id',req.telegramUser.id)
       .order('due_date',{ascending:true,nullsFirst:false})
       .order('created_at',{ascending:false});
