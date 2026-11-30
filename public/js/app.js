@@ -99,7 +99,14 @@
     const body = {title:$('title').value,description:$('description').value,due_date:$('due').value || null,priority:$('priority').value,status:$('status').value,notes:$('notes').value};
     body.links = $('link').value.trim() ? [{title:'Материал',url:$('link').value.trim()}] : [];
     try {
-      await api(id ? '/api/tasks/'+id : '/api/tasks',{method:id ? 'PATCH' : 'POST',body:JSON.stringify(body)});
+      const saved = await api(id ? '/api/tasks/'+id : '/api/tasks',{method:id ? 'PATCH' : 'POST',body:JSON.stringify(body)});
+      const taskId = id || saved.task.id;
+      const file = $('attachment').files[0];
+      if (file) {
+        const form = new FormData();
+        form.append('file',file);
+        await api('/api/tasks/'+taskId+'/attachments',{method:'POST',body:form});
+      }
       $('task-dialog').close(); await loadTasks(); notify(id ? 'Изменения сохранены' : 'Задание создано');
     } catch(e) { notify(e.message); }
   }
