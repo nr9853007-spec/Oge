@@ -39,7 +39,7 @@ function cleanTask(body,partial) {
     if (body[key] !== undefined) out[key] = String(body[key]).slice(0,key === 'notes' ? 10000 : 5000);
   });
   if (body.due_date !== undefined) {
-    if (body.due_date && !/^\\d{4}-\\d{2}-\\d{2}$/.test(body.due_date)) throw new Error('Некорректная дата срока.');
+    if (body.due_date && !/^\d{4}-\d{2}-\d{2}$/.test(body.due_date)) throw new Error('Некорректная дата срока.');
     out.due_date = body.due_date || null;
   }
   if (body.priority !== undefined) {
@@ -77,7 +77,7 @@ app.post('/api/tasks',requireTelegram,async(req,res,next) => {
     const links = Array.isArray(req.body.links) ? req.body.links.slice(0,10) : [];
     const rows = links.map((item) => ({
       task_id:task.id,title:String(item.title || '').slice(0,120),url:String(item.url || '').trim()
-    })).filter((item) => /^https?:\\/\\//i.test(item.url) && item.url.length <= 2048);
+    })).filter((item) => /^https?:\/\//i.test(item.url) && item.url.length <= 2048);
     if (rows.length) {
       const result = await supabase.from('task_links').insert(rows);
       if (result.error) throw result.error;
