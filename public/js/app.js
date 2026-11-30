@@ -35,7 +35,8 @@
   }
   function card(task) {
     const links = (task.task_links || []).map((link) => '<a class="pill" target="_blank" rel="noopener noreferrer" href="' + esc(link.url) + '">' + esc(link.title || 'Материал') + ' ↗</a>').join('');
-    const files = (task.task_attachments || []).map((file) => '<button class="pill file-btn" data-file="' + file.id + '">' + esc(file.file_name) + ' ↓</button>').join('');\n    return '<article class="task-card"><div><div class="task-title">' + esc(task.title) + '</div><div class="task-desc">' + esc(task.description || 'Без описания') + '</div><div class="meta"><span class="pill ' + task.priority + '">' + priorities[task.priority] + '</span><span class="pill ' + (task.status === 'done' ? 'done' : '') + '">' + labels[task.status] + '</span><span class="pill ' + (late(task) ? 'late' : '') + '">◷ ' + dateText(task.due_date) + (late(task) ? ' · просрочено' : '') + '</span>' + links + files + '</div></div><div class="task-actions"><button class="icon-btn" data-edit="' + task.id + '" aria-label="Изменить">✎</button><button class="icon-btn" data-delete="' + task.id + '" aria-label="Удалить">×</button></div></article>';
+    const files = (task.task_attachments || []).map((file) => '<button class="pill file-btn" data-file="' + file.id + '">' + esc(file.file_name) + ' ↓</button>').join('');
+    return '<article class="task-card"><div><div class="task-title">' + esc(task.title) + '</div><div class="task-desc">' + esc(task.description || 'Без описания') + '</div><div class="meta"><span class="pill ' + task.priority + '">' + priorities[task.priority] + '</span><span class="pill ' + (task.status === 'done' ? 'done' : '') + '">' + labels[task.status] + '</span><span class="pill ' + (late(task) ? 'late' : '') + '">◷ ' + dateText(task.due_date) + (late(task) ? ' · просрочено' : '') + '</span>' + links + files + '</div></div><div class="task-actions"><button class="icon-btn" data-edit="' + task.id + '" aria-label="Изменить">✎</button><button class="icon-btn" data-delete="' + task.id + '" aria-label="Удалить">×</button></div></article>';
   }
   function render() {
     const active = state.tasks.filter(t => t.status !== 'done');
@@ -62,7 +63,11 @@
   }
   function bindCards() {
     document.querySelectorAll('[data-edit]').forEach(btn => btn.onclick = () => openTask(state.tasks.find(t => t.id === btn.dataset.edit)));
-    document.querySelectorAll('[data-file]').forEach(btn => btn.onclick = async () => {\n      try { const result = await api('/api/attachments/'+btn.dataset.file+'/url'); window.open(result.url,'_blank','noopener'); }\n      catch(e) { notify(e.message); }\n    });\n    document.querySelectorAll('[data-delete]').forEach(btn => btn.onclick = async () => {
+    document.querySelectorAll('[data-file]').forEach(btn => btn.onclick = async () => {
+      try { const result = await api('/api/attachments/'+btn.dataset.file+'/url'); window.open(result.url,'_blank','noopener'); }
+      catch(e) { notify(e.message); }
+    });
+    document.querySelectorAll('[data-delete]').forEach(btn => btn.onclick = async () => {
       if (!confirm('Удалить задание?')) return;
       try { await api('/api/tasks/'+btn.dataset.delete,{method:'DELETE'}); await loadTasks(); notify('Задание удалено'); }
       catch(e) { notify(e.message); }
