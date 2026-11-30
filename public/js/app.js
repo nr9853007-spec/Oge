@@ -97,7 +97,7 @@
     event.preventDefault();
     const id = $('task-id').value;
     const body = {title:$('title').value,description:$('description').value,due_date:$('due').value || null,priority:$('priority').value,status:$('status').value,notes:$('notes').value};
-    if (!id && $('link').value.trim()) body.links = [{title:'Материал',url:$('link').value.trim()}];
+    body.links = $('link').value.trim() ? [{title:'Материал',url:$('link').value.trim()}] : [];
     try {
       await api(id ? '/api/tasks/'+id : '/api/tasks',{method:id ? 'PATCH' : 'POST',body:JSON.stringify(body)});
       $('task-dialog').close(); await loadTasks(); notify(id ? 'Изменения сохранены' : 'Задание создано');
