@@ -25,7 +25,7 @@ function createAttachmentRouter(supabase,requireTelegram) {
         .eq('id',req.params.id).eq('telegram_user_id',req.telegramUser.id).maybeSingle();
       if (taskError) throw taskError;
       if (!task) return res.status(404).json({error:'Задание не найдено.'});
-      const safeName = req.file.originalname.replace(/[^\\p{L}\\p{N}._-]/gu,'_').slice(0,120);
+      const safeName = req.file.originalname.replace(/[^\p{L}\p{N}._-]/gu,'_').slice(0,120);
       const storagePath = req.telegramUser.id + '/' + task.id + '/' + crypto.randomUUID() + '-' + safeName;
       const {error:storageError} = await supabase.storage.from('task-files')
         .upload(storagePath,req.file.buffer,{contentType:req.file.mimetype,upsert:false});
