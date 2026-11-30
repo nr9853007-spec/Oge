@@ -88,12 +88,33 @@ app.post('/api/tasks',requireTelegram,async(req,res,next) => {
 app.patch('/api/tasks/:id',requireTelegram,async(req,res,next) => {
   try {
     const values = cleanTask(req.body,true);
-    if (!Object.keys(values).length) return res.status(400).json({error:'Нет изменений.'});
+    const hasLinks = Array.isArray(req.body.links);
+    if (!Object.keys(values).length && !hasLinks) return res.status(400).json({error:'Нет изменений.'});
     values.updated_at = new Date().toISOString();
-    const {data,error} = await supabase.from('tasks').update(values)
-      .eq('id',req.params.id).eq('telegram_user_id',req.telegramUser.id).select('*').maybeSingle();
-    if (error) throw error;
+    let data = null;
+    if (Object.keys(values).length) {
+      const result = await supabase.from('tasks').update(values)
+        .eq('id',req.params.id).eq('telegram_user_id',req.telegramUser.id).select('*').maybeSingle();
+      if (result.error) throw result.error;
+      data = result.data;
+    } else {
+      const result = await supabase.from('tasks').select('*')
+        .eq('id',req.params.id).eq('telegram_user_id',req.telegramUser.id).maybeSingle();
+      if (result.error) throw result.error;
+      data = result.data;
+    }
     if (!data) return res.status(404).json({error:'Задание не найдено.'});
+    if (hasLinks) {
+      const removed = await supabase.from('task_links').delete().eq('task_id',data.id);
+      if (removed.error) throw removed.error;
+      const rows = req.body.links.slice(0,10).map((item) => ({
+        task_id:data.id,title:String(item.title || '').slice(0,120),url:String(item.url || '').trim()
+      })).filter((item) => /^https?:\/\//i.test(item.url) && item.url.length <= 2048);
+      if (rows.length) {
+        const inserted = await supabase.from('task_links').insert(rows);
+        if (inserted.error) throw inserted.error;
+      }
+    }
     res.json({task:data});
   } catch(error) { next(error); }
 });
