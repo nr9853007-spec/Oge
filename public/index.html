@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="ru"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#101116"><title>OGE — Личный кабинет</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/style.css"><script src="https://telegram.org/js/telegram-web-app.js"></script>
+</head><body>
+<div class="shell">
+<aside class="sidebar"><a class="brand"><b class="brand-mark">O</b> OGE <span>/ кабинет</span></a>
+<div class="nav-label">РАБОЧЕЕ ПРОСТРАНСТВО</div>
+<button class="nav-item active" data-view="home">⌂　Главная</button>
+<button class="nav-item" data-view="tasks">▤　Все задания</button>
+<button class="nav-item" data-view="calendar">▦　Календарь</button>
+<div class="sidebar-foot">●　Личное пространство</div></aside>
+<main class="main">
+<header class="topbar"><div class="mobile-brand"><b class="brand-mark">O</b> OGE</div><div class="crumb">Личный кабинет　/　<b id="page-title">Главная</b></div><div class="user"><span id="avatar">?</span><b id="user-name">Telegram</b></div></header>
+<section id="auth-state" class="state-card"><div class="loader"></div><h2>Подключаем Telegram</h2><p>Проверяем защищённый вход в кабинет…</p></section>
+<div id="app-content" hidden>
+<section id="home-view" class="view">
+<div class="welcome"><div><div class="eyebrow">ТВОЁ ПРОСТРАНСТВО</div><h1 id="greeting">Добро пожаловать</h1><p class="muted">Все задачи и сроки — в одном месте.</p></div><button class="primary" id="new-home">＋ Новое задание</button></div>
+<div class="stats">
+<article><small>Активные задания</small><strong id="active-count">0</strong><span>Новые и в процессе</span></article>
+<article><small>Скоро срок</small><strong id="soon-count">0</strong><span>В ближайшие 7 дней</span></article>
+<article><small>Просрочено</small><strong id="late-count">0</strong><span>Требуют внимания</span></article>
+<article><small>Выполнено</small><strong id="done-count">0</strong><span>Закрытые задачи</span></article>
+</div>
+<div class="section-title"><h2>Ближайшие задания</h2><button class="link-btn" data-go="tasks">Все задания →</button></div><div id="home-list" class="task-list"></div>
+</section>
+<section id="tasks-view" class="view" hidden><div class="page-head"><div><div class="eyebrow">ТВОЙ СПИСОК</div><h1>Все задания</h1><p class="muted">Планируй, расставляй приоритеты и отмечай результат.</p></div><button class="primary" id="new-task">＋ Новое задание</button></div>
+<div class="toolbar"><input id="search" placeholder="⌕ Поиск по заданиям"><select id="filter"><option value="all">Все статусы</option><option value="new">Новые</option><option value="in_progress">В процессе</option><option value="done">Выполнено</option><option value="late">Просрочено</option></select><select id="sort"><option value="due">По сроку</option><option value="priority">По приоритету</option><option value="created">Сначала новые</option></select></div><div id="all-list" class="task-list"></div></section>
+<section id="calendar-view" class="view" hidden><div class="eyebrow">ПЛАНИРОВАНИЕ</div><h1>Календарь</h1><p class="muted">Здесь отображаются сроки домашних заданий. Расписание консультаций добавим следующим этапом.</p><div id="calendar-list" class="calendar-list"></div></section>
+</div></main></div>
+<dialog id="task-dialog"><form id="task-form"><div class="dialog-head"><div><div class="eyebrow">ЗАПИСЬ</div><h2 id="dialog-title">Новое задание</h2></div><button type="button" class="close" id="close">×</button></div>
+<input type="hidden" id="task-id">
+<label>Название<input id="title" maxlength="180" required placeholder="Например, алгебра — упражнения 5–8"></label>
+<label>Описание<textarea id="description" rows="2" placeholder="Что нужно сделать?"></textarea></label>
+<div class="form-grid"><label>Срок выполнения<input id="due" type="date"></label><label>Приоритет<select id="priority"><option value="medium">Средний</option><option value="high">Высокий</option><option value="low">Низкий</option></select></label></div>
+<label>Статус<select id="status"><option value="new">Новое</option><option value="in_progress">В процессе</option><option value="done">Выполнено</option></select></label>
+<label>Заметки<textarea id="notes" rows="3" placeholder="Дополнительные мысли и заметки…"></textarea></label>
+<label>Ссылка на материал<input id="link" type="url" placeholder="https://…"></label>
+<div class="actions"><button type="button" class="secondary" id="cancel">Отмена</button><button type="submit" class="primary">Сохранить</button></div><p class="hint">Файловые вложения подключим следующим шагом.</p>
+</form></dialog><div id="toast" class="toast"></div><script src="/js/app.js"></script>
+</body></html>
