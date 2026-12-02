@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="1700" viewBox="0 0 700 850" preserveAspectRatio="xMidYMid meet"><rect width="700" height="850" fill="#fff"/><g fill="white" stroke="#171717" stroke-width="5" stroke-linejoin="round" stroke-linecap="round">
+<path d="M30 710 Q80 660 130 700 T240 700 T350 700 T460 700 T670 700 L670 820 L30 820Z"/><path d="M70 710 Q100 650 135 710 M540 710 Q575 650 610 710"/>
+<!-- tall dinosaur body, neck and head -->
+<path d="M270 585 Q245 520 270 455 L300 355 Q310 300 355 275 Q400 250 450 275 Q490 300 475 350 Q460 390 420 395 L390 455 Q385 515 430 565 L465 635 Q475 675 440 680 L390 680 Q365 675 360 645 L330 575 L315 650 Q310 680 275 680 L235 680 Q215 675 225 645Z"/>
+<path d="M345 280 Q310 245 315 195 Q320 145 370 125 Q420 105 470 130 Q510 150 510 195 Q510 240 475 270 Q430 300 390 275Z"/>
+<path d="M325 165 Q300 115 330 95 Q365 85 380 135 M405 130 Q405 75 440 80 Q470 90 450 145"/>
+<path d="M445 185 Q480 175 495 195 Q480 215 450 210"/><circle cx="430" cy="170" r="8" fill="#171717"/><path d="M462 230 Q445 250 425 235"/>
+<path d="M250 460 Q205 425 185 450 L205 500 L260 505 M275 515 L240 555 L210 550"/>
+<!-- small dinosaur -->
+<path d="M75 585 Q85 515 145 500 Q205 485 240 535 Q265 570 245 620 L260 675 Q260 700 230 700 L195 700 Q175 695 175 670 L155 625 L135 675 Q130 700 100 700 L70 695 Q55 685 65 660Z"/>
+<path d="M105 510 Q80 480 100 450 Q125 425 160 440 Q190 455 190 485 Q175 515 145 520Z"/>
+<circle cx="145" cy="465" r="6" fill="#171717"/><path d="M170 480 Q190 485 200 470"/>
+<path d="M90 540 L45 520 L70 570 M220 545 L260 525 L245 575"/>
+<!-- plants and clouds -->
+<path d="M30 300 Q85 245 140 300 Q85 340 30 300Z M560 340 Q610 285 670 340 Q610 380 560 340Z"/>
+<path d="M70 710 Q55 650 95 625 Q120 660 110 710 M610 710 Q600 655 635 625 Q660 660 650 710"/>
+</g><g fill="#111" font-family="Arial,sans-serif" font-size="23" font-weight="bold" text-anchor="middle"><text x="390" y="330">6</text><text x="370" y="520">3</text><text x="285" y="660">4</text><text x="450" y="660">4</text><text x="145" y="575">5</text><text x="115" y="670">2</text><text x="445" y="180">1</text><text x="105" y="300">4</text><text x="615" y="340">2</text></g></svg>

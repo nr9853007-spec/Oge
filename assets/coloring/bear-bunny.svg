@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="1700" viewBox="0 0 700 850" preserveAspectRatio="xMidYMid meet"><rect width="700" height="850" fill="#fff"/><g fill="white" stroke="#171717" stroke-width="5" stroke-linejoin="round" stroke-linecap="round">
+<!-- room and shelf --> <path d="M35 90 H665 V700 H35Z"/><path d="M55 245 H645 L645 275 H55Z"/><path d="M85 150 H180 V240 H85Z M220 125 H330 V240 H220Z M380 155 H470 V240 H380Z"/>
+<path d="M95 180 H165 M235 160 H315 M395 190 H455"/>
+<!-- bear seated --> <path d="M105 480 Q80 410 125 355 Q165 305 245 330 Q305 350 315 420 L330 565 Q340 635 285 655 L170 655 Q115 635 120 575Z"/>
+<path d="M125 365 Q90 325 120 285 Q155 260 180 315 M245 315 Q265 265 300 285 Q325 315 290 360"/>
+<path d="M125 405 Q115 350 175 335 Q245 320 280 370 Q315 430 270 470 Q220 515 155 475Z"/>
+<ellipse cx="175" cy="405" rx="8" ry="10" fill="#111"/><ellipse cx="245" cy="405" rx="8" ry="10" fill="#111"/><path d="M195 430 Q210 415 225 430 Q210 450 195 430Z" fill="#111"/><path d="M210 445 Q195 465 180 450 M210 445 Q225 465 240 450"/>
+<path d="M140 500 Q105 545 145 585 Q190 610 225 575 Q250 545 225 510"/>
+<path d="M155 630 Q135 690 170 700 H230 Q250 680 230 650 M265 635 Q260 690 295 700 H335 Q355 680 330 645"/>
+<!-- bunny right, long ears --> <path d="M445 330 Q405 235 425 120 Q440 65 465 125 L485 300 M510 300 Q520 175 555 105 Q585 70 580 145 L555 345"/>
+<path d="M430 355 Q420 290 485 270 Q560 250 610 315 Q650 370 615 455 Q585 525 510 525 Q435 520 410 455Z"/>
+<path d="M440 385 Q430 335 485 320 Q545 305 585 350 Q615 395 580 440 Q530 485 470 450Z"/>
+<ellipse cx="485" cy="385" rx="7" ry="9" fill="#111"/><ellipse cx="550" cy="385" rx="7" ry="9" fill="#111"/><path d="M510 410 Q525 395 540 410 Q525 430 510 410Z" fill="#111"/><path d="M525 425 Q510 440 495 430 M525 425 Q540 440 555 430"/>
+<path d="M435 485 Q405 535 440 580 Q475 610 500 570 M585 485 Q625 535 600 580 Q570 605 545 575"/>
+<path d="M455 575 Q425 640 465 665 Q505 680 520 640 L520 575 M560 570 Q570 640 610 650 Q640 650 635 620 L605 560"/>
+<!-- carpet and plant --> <path d="M55 710 Q350 675 645 710 L645 770 H55Z"/><path d="M75 710 Q70 655 100 630 Q125 670 110 710 M105 710 Q120 650 155 645 Q160 680 135 710"/>
+</g><g fill="#111" font-family="Arial,sans-serif" font-size="23" font-weight="bold" text-anchor="middle"><text x="210" y="385">9</text><text x="210" y="555">3</text><text x="210" y="670">7</text><text x="455" y="200">10</text><text x="550" y="210">10</text><text x="520" y="360">11</text><text x="520" y="490">3</text><text x="480" y="625">2</text><text x="610" y="625">4</text><text x="120" y="215">8</text><text x="275" y="200">5</text><text x="425" y="730">1</text></g></svg>

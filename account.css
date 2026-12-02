@@ -1,0 +1,40 @@
+/* Account dialog */
+.account-open{border:1px solid #a8e8e544;border-radius:999px;padding:11px 17px;background:#a8e8e510;color:#dffbf5;font:800 12px Manrope,sans-serif;cursor:pointer;transition:.2s}
+.account-open:hover{border-color:#8de5d0;background:#8de5d01a;transform:translateY(-1px)}
+.account-modal[hidden]{display:none}
+.account-modal{position:fixed;inset:0;z-index:1000;display:grid;place-items:center;padding:18px;background:#020b15c9;backdrop-filter:blur(12px)}
+.account-panel{position:relative;width:min(100%,440px);padding:30px;border:1px solid #9de8e344;border-radius:24px;background:radial-gradient(circle at 90% 0,#3b9c9b26,transparent 42%),linear-gradient(145deg,#122b3b,#0a1928);box-shadow:0 28px 90px #000b;color:#effffc}
+.account-close{position:absolute;right:17px;top:14px;width:36px;height:36px;border:1px solid #a8e8e533;border-radius:12px;background:#ffffff09;color:#eafffb;font-size:23px;cursor:pointer}
+.account-kicker{color:#8fe0ce;font-size:10px;font-weight:900;letter-spacing:2px}
+.account-panel h2{margin:10px 0 7px;font-size:27px}
+.account-subtitle{margin:0 0 22px;color:#a8c7cc;font-size:13px;line-height:1.6}
+.account-tabs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:17px;padding:5px;border:1px solid #a8e8e51c;border-radius:13px;background:#061521}
+.account-tabs button{padding:10px;border:0;border-radius:9px;background:transparent;color:#a8c7cc;font-weight:800;cursor:pointer}
+.account-tabs button[aria-pressed=true]{background:linear-gradient(110deg,#b7f0df,#9bdfff);color:#102b35}
+.account-form{display:grid;gap:12px}
+.account-form label{display:grid;gap:7px;color:#c5e3df;font-size:12px;font-weight:800}
+.account-form input{width:100%;padding:13px 14px;border:1px solid #a8e8e533;border-radius:12px;outline:none;background:#061521;color:#f2fffc;font:500 14px Manrope,sans-serif}
+.account-form input:focus{border-color:#8de5d0;box-shadow:0 0 0 3px #8de5d01b}
+.account-submit{margin-top:5px;padding:14px;border:0;border-radius:12px;background:linear-gradient(110deg,#b7f0df,#9bdfff);color:#102b35;font-weight:900;cursor:pointer}
+.account-message{min-height:20px;margin:4px 0 0;color:#ffcc9b;font-size:12px;line-height:1.5}
+.account-message.success{color:#9ce8ca}
+.account-user{padding:16px;border:1px solid #8de5d044;border-radius:14px;background:#8de5d00d}
+.account-user strong{display:block;font-size:18px}
+.account-user small{display:block;margin-top:5px;color:#9fc5c6}
+.account-logout{width:100%;margin-top:14px;padding:12px;border:1px solid #ffb6a444;border-radius:11px;background:#ffb6a40c;color:#ffd2c6;font-weight:800;cursor:pointer}
+@media(max-width:700px){.account-open{display:none}.account-panel{padding:25px 20px}.account-modal{align-items:center}}
+
+/* Remember-device option */
+.remember-device{display:flex!important;grid-template-columns:18px 1fr!important;align-items:center;gap:9px!important;color:#b9d8d8!important;font-size:11px!important;cursor:pointer}
+.remember-device input{width:16px!important;height:16px!important;accent-color:#8de5d0;cursor:pointer}
+
+/* Faster, clearer mobile drawer */
+.drawer-search-label{display:block;margin:0 0 7px;color:#a8d7d6;font-size:8px;font-weight:900;letter-spacing:1.3px}
+.drawer-search{display:block;width:100%;box-sizing:border-box;margin:0 0 10px;padding:12px 13px;border:1px solid #9de8e344;border-radius:12px;background:#061b2b;color:#effffc;font:600 11px Manrope,sans-serif;outline:none}
+.drawer-search:focus{border-color:#9de8d0;box-shadow:0 0 0 3px #8de5d01a}
+.drawer-quick-links{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:0 0 13px}
+.drawer-quick-links a{display:flex;justify-content:center;align-items:center;min-height:36px;padding:5px 3px;border:1px solid #9de8e333;border-radius:10px;background:#a8e8e510;color:#d9f6f1;text-decoration:none;text-align:center;font-size:9px;font-weight:800}
+.drawer-quick-links a:hover{border-color:#9de8d0;background:#8de5d01a}
+.drawer-no-results{margin:5px 0 12px;padding:12px;border:1px dashed #9de8e344;border-radius:10px;color:#b9d8d8;font-size:11px}
+.hub-drawer-links>a[hidden]{display:none!important}
+@media(max-width:700px){.account-open{display:none}}

@@ -1,0 +1,1120 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#0b1c2b">
+<meta name="description" content="N1kmeL's Hub — место, где начинаются игровые приключения.">
+<title>N1kmeL's Hub — Играй во что нравится</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="hub.css?v=14"><link rel="stylesheet" href="account.css?v=2"><script src="hub.js?v=15" defer></script><script src="account.js?v=2" defer></script>
+<style>
+.maintenance-status{color:#ffc77a!important}.maintenance-status i{background:#e6a84f!important;box-shadow:0 0 10px #e6a84f!important}
+.play-link.is-disabled{opacity:.65;cursor:not-allowed;pointer-events:none}
+.space-cover{background:radial-gradient(circle at 50% 45%,#343d83 0,#171b42 48%,#101322 100%)!important}
+.space-cover .cover-orbit{border-color:#9b9dff55!important}
+.space-emblem{position:absolute;inset:22% 0 23%;display:grid;place-items:center;font-size:clamp(76px,12vw,118px);filter:drop-shadow(0 0 25px #91a2ff);transform:rotate(-18deg)}
+.space-cover .cover-title{font-size:clamp(20px,3vw,29px);text-shadow:0 3px 15px #080b22}
+
+/* COSMIC BLUE GAME CARD */
+.space-cover{background:radial-gradient(ellipse at 50% 42%,#145da5 0,#0c2d62 43%,#07152f 100%)!important;isolation:isolate}
+.space-cover:before{content:"";position:absolute;inset:-20%;z-index:0;background:repeating-radial-gradient(ellipse at center,transparent 0 34px,#63caff16 35px 36px,transparent 37px 68px);animation:cosmicOrbit 28s linear infinite}
+.space-cover:after{content:"";position:absolute;inset:0;z-index:0;background:radial-gradient(circle at 50% 40%,transparent 0 28%,#06152b55 75%),linear-gradient(145deg,#5bd8ff12,transparent 48%,#426fff22)}
+@keyframes cosmicOrbit{to{transform:rotate(360deg)}}
+.space-cover .cover-orbit{z-index:1;border-color:#75dfff66!important;box-shadow:0 0 0 18px #49bfff0b,0 0 0 38px #49bfff09,0 0 35px #3cbfff20;animation:orbitPulse 4s ease-in-out infinite}
+@keyframes orbitPulse{0%,100%{transform:scale(1) rotate(0);opacity:.7}50%{transform:scale(1.08) rotate(12deg);opacity:1}}
+.space-emblem{z-index:2;inset:17% 0 25%;display:grid;place-items:center;transform:none!important}
+.space-emblem img{width:clamp(108px,15vw,156px);height:auto;filter:drop-shadow(0 0 20px #60d9ff99);animation:hubShipFloat 3.4s ease-in-out infinite}
+@keyframes hubShipFloat{0%,100%{transform:translateY(0) rotate(-7deg)}50%{transform:translateY(-12px) rotate(5deg)}}
+.space-cover .cover-title{z-index:2;color:#eafaff;text-shadow:0 3px 18px #03142c}
+.space-cover .cover-title b{color:#8de4ff}
+.space-cover .cover-label{z-index:2;color:#a9eaff}
+.space-cover .cover-spark{z-index:2;color:#a9efff;text-shadow:0 0 14px #65dfff;animation:sparkTwinkle 2.3s ease-in-out infinite}
+.space-cover .spark-right{animation-delay:1.1s}
+@keyframes sparkTwinkle{0%,100%{opacity:.45;transform:scale(.8) rotate(0)}50%{opacity:1;transform:scale(1.25) rotate(35deg)}}
+.space-cover .cover-play{z-index:3;background:linear-gradient(145deg,#d2f8ff,#59caff);color:#062347;box-shadow:0 0 22px #46caff77}
+.game-card:has(.space-cover):hover{border-color:#55caff80;box-shadow:0 22px 55px #0005,0 0 28px #168bdf1c}
+@media(prefers-reduced-motion:reduce){.space-cover:before,.space-cover .cover-orbit,.space-emblem img,.space-cover .cover-spark{animation:none!important}}
+
+/* N1KMEL'S HUB — HOLIDAY / WINTER EDITION */
+:root{--winter-ice:#bceeff;--winter-blue:#5bbce9;--winter-gold:#ffd58a;--winter-green:#75d6b0}
+body{background:radial-gradient(ellipse at 12% 8%,#17436a55 0,transparent 34%),radial-gradient(ellipse at 92% 44%,#174e6250 0,transparent 38%),#081522}
+.ambient-one{background:#258acb;opacity:.17}.ambient-two{background:#2b9b85;opacity:.12}
+.winter-snow{position:fixed;inset:-100vh 0 0;z-index:15;pointer-events:none;opacity:.48;background-repeat:repeat;background-image:radial-gradient(2px 2px at 20px 30px,#eafaff 98%,transparent),radial-gradient(1.5px 1.5px at 90px 120px,#d7f4ff 98%,transparent),radial-gradient(2.5px 2.5px at 160px 70px,#fff 98%,transparent);background-size:220px 190px;animation:snowFall 22s linear infinite}
+.snow-b{opacity:.28;background-size:310px 270px;background-position:80px 30px;animation-duration:34s;transform:scale(1.15)}
+.snow-c{opacity:.2;background-size:150px 160px;background-position:30px 90px;animation-duration:15s;transform:scale(.9)}
+@keyframes snowFall{from{translate:0 0}to{translate:0 100vh}}
+.site-header{background:#091827e8;border-bottom-color:#a5dfff20;box-shadow:0 8px 35px #020b1580}
+.site-header:before{content:"";position:absolute;left:0;right:0;top:0;height:2px;background:linear-gradient(90deg,#69d6c0,#a8e9ff,#f7d58d,#8bd8c4,#83cfff);opacity:.9}
+.site-header:after{content:"";position:absolute;left:0;right:0;top:0;height:12px;pointer-events:none;background:radial-gradient(circle at 5% 3px,#a9f2e0 0 3px,transparent 4px),radial-gradient(circle at 15% 3px,#ffe09b 0 3px,transparent 4px),radial-gradient(circle at 25% 3px,#8edaff 0 3px,transparent 4px),radial-gradient(circle at 35% 3px,#b9f2dc 0 3px,transparent 4px),radial-gradient(circle at 45% 3px,#ffe09b 0 3px,transparent 4px),radial-gradient(circle at 55% 3px,#8edaff 0 3px,transparent 4px),radial-gradient(circle at 65% 3px,#b9f2dc 0 3px,transparent 4px),radial-gradient(circle at 75% 3px,#ffe09b 0 3px,transparent 4px),radial-gradient(circle at 85% 3px,#8edaff 0 3px,transparent 4px),radial-gradient(circle at 95% 3px,#b9f2dc 0 3px,transparent 4px);filter:drop-shadow(0 0 5px #9deaff);animation:garlandGlow 3s ease-in-out infinite alternate}
+@keyframes garlandGlow{from{opacity:.55}to{opacity:1}}
+.brand-mark{position:relative;background:linear-gradient(145deg,#7fd9d0,#5aaee7)!important;box-shadow:0 5px 22px #4ebedb55!important}
+.brand-name>span{color:#9de5e4!important}
+.winter-tag{display:inline-flex;align-items:center;gap:9px;margin-top:16px;padding:7px 12px;border:1px solid #a8eaff35;border-radius:999px;background:linear-gradient(100deg,#b9eaff12,#ffe0a012);color:#bfeaff;font-size:8px;font-weight:1000;letter-spacing:2px;box-shadow:0 0 22px #54bfe91a}
+.winter-tag span{color:var(--winter-gold);animation:winterTwinkle 2.4s ease-in-out infinite}
+.winter-tag span:last-child{animation-delay:1.2s}
+@keyframes winterTwinkle{50%{opacity:.35;transform:scale(.72) rotate(40deg)}}
+.hero h1 span,.section-heading h2 span,.about-section h2 span{background:linear-gradient(95deg,#b5f0e3 0%,#a7ddff 48%,#ffe0a0 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.eyebrow{color:#a9dce8}.eyebrow i{background:#80dec2;box-shadow:0 0 13px #80dec2}
+.button-primary{background:linear-gradient(110deg,#b7f0df,#9bdfff 55%,#f4d69a);color:#0d2935;box-shadow:0 9px 28px #55c7c02c}
+.button-quiet{border-color:#a7dff02c;background:#a9e9ff09}
+.hero-glow{background:#398acb38}
+.orbit{border-color:#8bd9e82c}
+.hero-game-art{background:radial-gradient(circle at 50% 35%,#80c9cf 0,#286a82 38%,#15334e 76%,#0c1c30 100%);border-color:#b6e9ef55;box-shadow:0 30px 90px #0008,0 0 65px #43badb27}
+.art-ring{border-color:#c3f2ec66;box-shadow:0 0 0 18px #baf7f00a,0 0 0 38px #baf7f007}
+.art-caption small{color:#c8f3e8}.art-spark,.hero-star{color:#ffe1a0}
+.float-chip{background:#0c2637e8;border-color:#9de8e33d;color:#d8f7f1}
+.winter-chip span{color:#a9eaff}
+.games-section{border-top-color:#a5e5ed1b}
+.section-topline{color:#a4cdd5}.section-line{background:#a5e5ed24}
+.game-card,.next-game-card{background:linear-gradient(145deg,#122b3a,#0d1e2c);border-color:#9cd9df25}
+.game-card:hover{border-color:#8de5d0a0;box-shadow:0 22px 55px #0005,0 0 28px #5bd4bf18}
+.game-info h3{color:#effaff}
+.game-category{color:#9ce4d7}
+.game-info-bottom{border-top-color:#a5e5ed1c}
+.game-status i{background:#8be0c2;box-shadow:0 0 10px #8be0c2}
+.play-link{color:#aee9de}
+.next-game-card{background:radial-gradient(circle at 90% 10%,#246052 0,transparent 45%),linear-gradient(145deg,#163343,#0c1d2b)}
+.next-icon{border-color:#a7ead166;background:#8de5d01a;color:#aaf0dc}
+.next-game-card h3 span{color:#a7e8dc}
+.about-section{border-top-color:#a5e5ed1b}
+.about-icon{background:linear-gradient(145deg,#75ddc52a,#8bd5ff24);border-color:#a8e8e52c;color:#a9eddb}
+.site-footer{border-top-color:#a5e5ed1b}
+@media(max-width:600px){.winter-tag{margin-top:12px}.site-header:after{height:9px;background-size:auto}}
+@media(prefers-reduced-motion:reduce){.winter-snow,.site-header:after,.winter-tag span{animation:none!important}}
+
+/* SHAWARMA MASTER — animated signature cover */
+.shawarma-cover{isolation:isolate;background:radial-gradient(ellipse at 50% 42%,#b45c2b 0,#592713 48%,#21100d 100%)!important}
+.shawarma-cover:before{content:"";position:absolute;inset:-25%;z-index:0;background:repeating-conic-gradient(from 0deg at 50% 50%,#ffd47b0a 0 8deg,transparent 8deg 18deg);animation:shawarma-rays 32s linear infinite}
+@keyframes shawarma-rays{to{transform:rotate(360deg)}}
+.shawarma-cover .cover-orbit{z-index:1;border-color:#ffd47b77!important;box-shadow:0 0 0 18px #ffb74b0d,0 0 0 38px #ffb74b08,0 0 35px #ffb74b30;animation:shawarma-pulse 3.8s ease-in-out infinite}
+@keyframes shawarma-pulse{50%{transform:scale(1.09) rotate(12deg);opacity:1}}
+.shawarma-emblem{position:absolute;z-index:2;inset:13% 0 24%;display:grid;place-items:center}
+.shawarma-emblem img{width:clamp(180px,25vw,250px);max-height:100%;height:auto;object-fit:contain;background:transparent;filter:drop-shadow(0 13px 22px #160702aa);animation:shawarma-float 3.2s ease-in-out infinite}
+@keyframes shawarma-float{0%,100%{transform:translateY(0) rotate(-4deg) scale(1)}50%{transform:translateY(-11px) rotate(4deg) scale(1.04)}}
+.shawarma-cover .cover-title{z-index:2;color:#fff0c5;text-shadow:0 3px 18px #230d06}
+.shawarma-cover .cover-title b{color:#ffd078}
+.shawarma-cover .cover-label{z-index:2;color:#ffe0a0}
+.shawarma-cover .cover-spark{z-index:2;color:#ffe7a9;text-shadow:0 0 14px #ffad43}
+.shawarma-cover .cover-play{z-index:3;background:linear-gradient(145deg,#fff0b7,#f5aa45);color:#48200d;box-shadow:0 0 22px #ffb44d77;transition:transform .28s cubic-bezier(.2,.8,.2,1),box-shadow .28s}.shawarma-cover:hover .cover-play{transform:translateY(-4px) scale(1.08);box-shadow:0 8px 30px #ffb44dbb}.shawarma-cover .cover-orbit{transition:transform .5s ease,box-shadow .5s ease}.shawarma-cover:hover .cover-orbit{transform:scale(1.12) rotate(18deg);box-shadow:0 0 0 22px #ffb74b12,0 0 0 46px #ffb74b0a,0 0 48px #ffb44b55}
+.game-card:has(.shawarma-cover):hover{border-color:#ffc76b99;box-shadow:0 22px 55px #0005,0 0 28px #e879321f}
+@media(prefers-reduced-motion:reduce){.shawarma-cover:before,.shawarma-cover .cover-orbit,.shawarma-emblem img{animation:none!important}}
+
+/* Replace the old emoji in the N1kmeL's Hub feature window with the new sculpted shawarma artwork */
+.hero-game-art .shawarma-emoji{position:absolute;z-index:2;inset:35px 0 auto!important;display:block;width:220px;height:220px;left:calc(50% - 110px);object-fit:contain;filter:drop-shadow(0 20px 18px #160803bb)!important;animation:hubHeroShawarma 3.6s ease-in-out infinite!important}
+@keyframes hubHeroShawarma{0%,100%{transform:translateY(0) rotate(-8deg) scale(1)}50%{transform:translateY(-12px) rotate(5deg) scale(1.045)}}
+@media(max-width:600px){.hero-game-art .shawarma-emoji{width:190px;height:190px;left:calc(50% - 95px);top:30px}}
+@media(prefers-reduced-motion:reduce){.hero-game-art .shawarma-emoji{animation:none!important}}
+
+/* Mini cartoon scene in the main feature window */
+.hero-game-art .shawarma-emoji{width:min(94%,330px)!important;height:230px!important;inset:44px auto auto!important;left:50%!important;transform:translateX(-50%)!important;object-fit:contain!important;border:0!important;border-radius:0!important;box-shadow:none!important;filter:drop-shadow(0 18px 18px #04152299)!important;animation:cartoonSceneBob 4.2s ease-in-out infinite!important}
+@keyframes cartoonSceneBob{0%,100%{translate:0 0}50%{translate:0 -5px}}
+.shawarma-emblem img{width:clamp(130px,18vw,174px)!important;filter:drop-shadow(0 17px 18px #261006aa)!important;transition:transform .35s,filter .35s}
+.game-card:hover .shawarma-emblem img{transform:translateY(-7px) rotate(5deg) scale(1.06);filter:drop-shadow(0 24px 22px #261006bb)!important}
+@media(max-width:600px){.hero-game-art .shawarma-emoji{width:210px!important;height:170px!important;top:42px!important}}
+@media(prefers-reduced-motion:reduce){.hero-game-art .shawarma-emoji{animation:none!important}}
+.hero-game-art{transform:none!important}.popular-board{width:88%;max-width:370px;padding:22px 21px 17px;transform:none!important;animation:popularBoardFloat 5s ease-in-out infinite;backface-visibility:hidden;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;border:1px solid #a8eaff75;background:linear-gradient(145deg,#092438fa,#123e52fa 58%,#0a2237fa);box-shadow:0 22px 55px #020d1acc,0 0 0 1px #d9fbff17,inset 0 1px #fff3}.popular-head small{font-size:9px;letter-spacing:2.2px}.popular-head strong{font-size:24px;letter-spacing:2px}.popular-subtitle{font-size:12px;margin:13px 0 9px}.popular-list{gap:9px}.popular-list li{grid-template-columns:29px 40px 1fr auto;gap:9px;padding:10px 11px;border-radius:13px;background:#e6faff0d;border-color:#b9f3ff32}.popular-list li:first-child{border-color:#ffda8c99;background:linear-gradient(100deg,#ffcf7b2a,#b9f4ee12);box-shadow:inset 4px 0 #ffd27d,0 0 22px #ffd27d13}.popular-place{font-size:12px}.popular-game-icon{width:37px;height:37px;font-size:21px;border-radius:11px}.popular-game-name{font-size:12px;letter-spacing:.1px}.popular-list b{font-size:12px}.popular-foot{font-size:8px;letter-spacing:1.55px;margin-top:13px;padding-top:10px}@keyframes popularBoardFloat{0%,100%{translate:0 0}50%{translate:0 -6px}}@media(max-width:600px){.popular-board{width:90%;padding:16px 14px 13px}.popular-head strong{font-size:20px}.popular-list li{padding:8px}.popular-game-name{font-size:10px}.popular-foot{font-size:6px}}
+.hero-game-art{overflow:hidden!important;contain:layout paint}.popular-board{width:min(74%,280px)!important;max-width:280px!important;min-width:0!important;padding:11px 12px 9px!important;box-sizing:border-box!important;transform:none!important;animation:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;box-shadow:0 10px 22px #020d1a99,inset 0 1px #fff2!important;border-radius:14px!important}.popular-head{gap:6px!important;padding-bottom:6px!important}.popular-head small{font-size:6px!important;letter-spacing:1px!important}.popular-head strong{font-size:15px!important;letter-spacing:.8px!important}.popular-cup{font-size:17px!important}.popular-subtitle{font-size:8px!important;margin:6px 0 5px!important}.popular-list{gap:4px!important}.popular-list li{grid-template-columns:18px 25px minmax(0,1fr) auto!important;gap:5px!important;padding:5px 6px!important;border-radius:8px!important;min-width:0!important}.popular-place,.popular-list b{font-size:8px!important}.popular-game-icon{width:24px!important;height:24px!important;font-size:13px!important;border-radius:6px!important}.popular-game-name{font-size:7px!important;overflow:hidden!important;text-overflow:ellipsis!important;white-space:nowrap!important}.popular-foot{font-size:5px!important;letter-spacing:.5px!important;margin-top:6px!important;padding-top:5px!important}@media(max-width:700px){.popular-board{width:min(82%,265px)!important;padding:9px!important}}
+
+/* TOP GAMES: subtle floating micro-animation, contained within the hero frame */
+.popular-board{animation:popularMicroFloat 5.8s ease-in-out infinite!important;will-change:translate;transform:translateZ(0)}
+@keyframes popularMicroFloat{0%,100%{translate:0 0}50%{translate:0 -4px}}
+@media(prefers-reduced-motion:reduce){.popular-board{animation:none!important;will-change:auto}}
+ .keystorm-cover{background:radial-gradient(ellipse at 50% 42%,#4d247f 0,#241346 48%,#0c1028 100%)!important}.keystorm-cover .cover-orbit{border-color:#d69aff88!important;box-shadow:0 0 0 18px #b96aff12,0 0 0 38px #b96aff09,0 0 35px #b96aff33}.keystorm-cover .cover-title{color:#f8eaff;text-shadow:0 0 20px #c875ff88}.keystorm-cover .cover-title b{color:#8df6ff}.keystorm-cover .cover-play{background:linear-gradient(145deg,#e9c5ff,#83f2ff);color:#21113e;box-shadow:0 0 22px #c875ff77}.game-card:has(.keystorm-cover):hover{border-color:#c98aff99;box-shadow:0 22px 55px #0005,0 0 28px #a34aff25}
+/* KEYSTORM — premium learning console cover */
+.keystorm-cover{isolation:isolate;overflow:hidden!important;background:radial-gradient(ellipse at 50% 38%,#245c78 0,#183653 42%,#10182f 100%)!important}
+.keystorm-cover:before{content:"";position:absolute;inset:-25%;z-index:0;background:repeating-radial-gradient(ellipse at 50% 45%,transparent 0 29px,#8af4e70d 30px 31px,transparent 32px 60px);animation:ksConsoleDrift 30s linear infinite}
+.keystorm-cover:after{content:"";position:absolute;inset:0;z-index:0;background:linear-gradient(130deg,#7ef5db18,transparent 42%,#9e8cff20),radial-gradient(circle at 50% 45%,transparent 0 24%,#07132377 82%)}
+@keyframes ksConsoleDrift{to{transform:rotate(360deg)}}
+.keystorm-cover .cover-orbit{z-index:1;border-color:#a4f8e577!important;box-shadow:0 0 0 18px #8bfff00d,0 0 0 38px #b58cff0b,0 0 38px #6ff9ef2b;animation:ksRingPulse 5s ease-in-out infinite}
+@keyframes ksRingPulse{0%,100%{transform:scale(1) rotate(-5deg);opacity:.65}50%{transform:scale(1.07) rotate(5deg);opacity:1}}
+.ks-cover-art{position:absolute;z-index:2;inset:8% 0 22%;display:grid;place-items:center}
+.ks-console{position:relative;width:clamp(180px,25vw,228px);height:clamp(112px,15vw,142px);padding:13px 15px 15px;border:1px solid #c6fff088;border-radius:19px;background:linear-gradient(145deg,#d9fff0 0,#81cbd1 48%,#7289bd 100%);box-shadow:0 19px 36px #061426bb,inset 0 2px 5px #fff9,0 0 34px #79fff044;transform:perspective(500px) rotateX(12deg) rotateZ(-7deg);animation:ksConsoleFloat 4s ease-in-out infinite}
+.ks-console:before{content:"KEYSTORM • LEARNING MODE";display:block;margin:0 0 8px;color:#17445a;font-size:7px;font-weight:1000;letter-spacing:2px;text-align:center}
+.ks-keys{display:grid;grid-template-columns:repeat(5,1fr);gap:5px}
+.ks-keys i{height:24px;display:grid;place-items:center;border:1px solid #ffffffa8;border-radius:6px;background:linear-gradient(145deg,#f4fff9,#a9d9db);box-shadow:0 3px 0 #477e91,0 5px 8px #17445a33;color:#17445a;font-size:10px;font-style:normal;font-weight:1000}
+.ks-keys i:nth-child(3){background:linear-gradient(145deg,#fff1c6,#e9b976);color:#553c28;box-shadow:0 3px 0 #9d704b,0 5px 8px #17445a33}
+.ks-keys i:nth-child(6),.ks-keys i:nth-child(10){opacity:.8}
+.ks-keys i.wide{grid-column:span 2}
+@keyframes ksConsoleFloat{0%,100%{translate:0 0;rotate:-1deg}50%{translate:0 -8px;rotate:1deg}}
+.ks-orbit-ring{position:absolute;width:245px;height:145px;border:1px solid #b7fff055;border-radius:50%;transform:rotate(-18deg);box-shadow:0 0 25px #7ef5ed1c}
+.ks-float{position:absolute;font-size:11px;font-weight:1000;letter-spacing:.6px;color:#f4fbff;padding:7px 10px;border:1px solid #c6fff066;border-radius:10px;background:linear-gradient(145deg,#102b42eF,#1d3155eF);box-shadow:0 7px 18px #050a2288;animation:ksTokenFloat 4s ease-in-out infinite}
+.ks-f1{top:5%;left:12%;color:#b7fff0}.ks-f2{top:10%;right:12%;color:#e0d2ff;animation-delay:.6s}.ks-f3{bottom:0;left:14%;color:#a8e6ff;animation-delay:1.2s}.ks-f4{bottom:4%;right:12%;color:#ffe1a8;animation-delay:1.8s}
+@keyframes ksTokenFloat{0%,100%{translate:0 0;transform:rotate(-5deg)}50%{translate:0 -6px;transform:rotate(5deg)}}
+.keystorm-cover .cover-title{z-index:3;color:#f5fffd;text-shadow:0 3px 20px #08102b;letter-spacing:1px}.keystorm-cover .cover-title b{color:#a4f4df}
+.keystorm-cover .cover-label{z-index:3;color:#c7fff4}.keystorm-cover .cover-spark{z-index:3;color:#d4c0ff;text-shadow:0 0 14px #9c7aff;animation:ksSpark 2.5s ease-in-out infinite}.keystorm-cover .spark-right{animation-delay:1.2s}
+@keyframes ksSpark{50%{opacity:.4;transform:scale(.75) rotate(30deg)}}
+.keystorm-cover .cover-play{z-index:4;background:linear-gradient(145deg,#e1fff2,#9ce5df 55%,#c7b5ff);color:#172b42;box-shadow:0 0 24px #7cf8e877;transition:transform .25s,box-shadow .25s}
+.keystorm-cover:hover .cover-play{transform:translateY(-4px) scale(1.12);box-shadow:0 0 34px #9bfff4bb}
+.game-card:has(.keystorm-cover):hover{border-color:#91fff0aa;box-shadow:0 22px 55px #0005,0 0 30px #6debdc25}
+@media(max-width:600px){.ks-console{width:185px;height:116px;padding:11px 12px 13px}.ks-keys{gap:4px}.ks-keys i{height:21px}.ks-f1{left:7%}.ks-f2{right:7%}}
+@media(prefers-reduced-motion:reduce){.keystorm-cover:before,.keystorm-cover .cover-orbit,.ks-console,.ks-float,.keystorm-cover .cover-spark{animation:none!important}}
+/* CLASSICS — nostalgic chalkboard card */
+.tictactoe-cover{isolation:isolate;overflow:hidden!important;background:radial-gradient(ellipse at 50% 42%,#315d80 0,#252653 52%,#11182d 100%)!important}.tictactoe-cover:before{content:"";position:absolute;inset:-30%;z-index:0;background:repeating-conic-gradient(from 0deg,#9cebe90b 0 9deg,transparent 9deg 20deg);animation:tttSpin 36s linear infinite}@keyframes tttSpin{to{transform:rotate(360deg)}}.tictactoe-cover .cover-orbit{z-index:1;border-color:#a4e8e899!important;box-shadow:0 0 0 18px #83e4e014,0 0 0 38px #b7a0ff10,0 0 34px #83e4e044;animation:tttPulse 4s ease-in-out infinite}@keyframes tttPulse{50%{transform:scale(1.09) rotate(9deg)}}.ttt-emblem{position:absolute;z-index:2;inset:12% 0 24%;display:flex;align-items:center;justify-content:center;gap:10px}.ttt-emblem span{width:53px;height:58px;display:grid;place-items:center;border:1px solid #ffffff55;border-radius:14px;background:linear-gradient(145deg,#294c60,#1a3047);font:36px 'Russo One';box-shadow:0 10px 22px #050b1c88;animation:tttFloat 3s ease-in-out infinite}.ttt-emblem span:first-child{color:#83e4e0}.ttt-emblem span:last-child{color:#b7a0ff;animation-delay:.35s}@keyframes tttFloat{50%{transform:translateY(-10px) rotate(5deg)}}.tictactoe-cover .cover-title{z-index:3;color:#f4f5ff;text-shadow:0 3px 18px #10152d}.tictactoe-cover .cover-title b{color:#9fe9e4}.tictactoe-cover .cover-label{z-index:3;color:#c4d9ff}.tictactoe-cover .cover-spark{z-index:3;color:#c2b5ff;text-shadow:0 0 14px #9f8cff}.tictactoe-cover .cover-play{z-index:4;background:linear-gradient(145deg,#b9f2e9,#b9a7ff);color:#1b2440;box-shadow:0 0 22px #9b8aff77}.game-card:has(.tictactoe-cover):hover{border-color:#9cdbed99;box-shadow:0 22px 55px #0005,0 0 28px #8f8bff22}@media(prefers-reduced-motion:reduce){.tictactoe-cover:before,.tictactoe-cover .cover-orbit,.ttt-emblem span{animation:none!important}}
+
+/* REACTION — calm, polished stopwatch / signal cover */
+.reaction-cover{isolation:isolate;overflow:hidden!important;background:radial-gradient(ellipse at 50% 40%,#285d70 0,#183b50 48%,#101d35 100%)!important}
+.reaction-cover:before{content:"";position:absolute;inset:-25%;z-index:0;background:repeating-radial-gradient(circle at 50% 43%,transparent 0 32px,#8ce9dc12 33px 34px,transparent 35px 65px);animation:reactionWaves 26s linear infinite}
+@keyframes reactionWaves{to{transform:rotate(360deg)}}
+.reaction-cover .cover-orbit{z-index:1;border-color:#9ceadd66!important;box-shadow:0 0 0 18px #72d8cf0b,0 0 0 38px #72d8cf08,0 0 35px #72d8cf22;animation:reactionPulse 4.5s ease-in-out infinite}
+@keyframes reactionPulse{50%{transform:scale(1.06);opacity:1}}
+.reaction-emblem{position:absolute;z-index:2;inset:9% 0 23%;display:grid;place-items:center}
+.reaction-watch{position:relative;width:clamp(128px,19vw,166px);aspect-ratio:1;border-radius:50%;display:grid;place-items:center;border:2px solid #b7fff0aa;background:radial-gradient(circle at 35% 25%,#e5fff8,#8edbd6 48%,#418f9b 100%);box-shadow:0 16px 35px #06172799,inset 0 3px 10px #fff9,0 0 34px #72e4d455;animation:reactionFloat 3.8s ease-in-out infinite}
+.reaction-watch:before{content:"";position:absolute;inset:10px;border:1px solid #ffffff9c;border-radius:50%;box-shadow:inset 0 0 0 5px #1c667522}
+.reaction-watch:after{content:"";position:absolute;top:-13px;width:38px;height:17px;border-radius:7px 7px 3px 3px;background:linear-gradient(90deg,#80c9c6,#e0fff4,#64b7b8);border:1px solid #d5fff0aa}
+.reaction-watch-face{position:relative;z-index:1;width:70%;height:70%;border-radius:50%;display:grid;place-items:center;background:linear-gradient(145deg,#102d43,#173e51);border:2px solid #c4fff0aa;box-shadow:inset 0 0 18px #020f20aa;color:#baffec}
+.reaction-watch-face b{font-size:clamp(27px,4.2vw,39px);font-weight:900;letter-spacing:-2px;text-shadow:0 0 14px #8affdf88}
+.reaction-watch-face small{position:absolute;bottom:18%;font-size:8px;font-weight:900;letter-spacing:2px;color:#9ee9db}
+.reaction-watch-hand{position:absolute;z-index:2;width:3px;height:28%;left:calc(50% - 1px);top:22%;border-radius:5px;background:#ffe6a7;transform-origin:50% 100%;transform:rotate(38deg);box-shadow:0 0 9px #ffe6a788}
+.reaction-signal{position:absolute;display:flex;gap:7px;align-items:center;padding:7px 10px;border:1px solid #b8f6e955;border-radius:999px;background:#0b2638cc;box-shadow:0 6px 18px #06172666}
+.reaction-signal i{width:8px;height:8px;border-radius:50%;background:#80e6bf;box-shadow:0 0 10px #80e6bf}
+.reaction-signal span{font-size:8px;font-weight:900;letter-spacing:1.5px;color:#d9fff4}
+.reaction-signal.signal-a{top:8%;left:13%}.reaction-signal.signal-b{right:10%;bottom:7%}
+.reaction-signal.signal-b i{background:#ffda8b;box-shadow:0 0 10px #ffda8b}
+@keyframes reactionFloat{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(-8px) rotate(3deg)}}
+.reaction-cover .cover-title{z-index:3;color:#effffb;text-shadow:0 3px 18px #061b2b}.reaction-cover .cover-title b{color:#a4f4df}.reaction-cover .cover-label{z-index:3;color:#b8eee4}.reaction-cover .cover-spark{z-index:3;color:#d2fff1}.reaction-cover .cover-play{z-index:4;background:linear-gradient(145deg,#d9fff0,#8ddbd8);color:#103044;box-shadow:0 0 22px #72e4d477}
+.game-card:has(.reaction-cover):hover{border-color:#9ceadd99;box-shadow:0 22px 55px #0005,0 0 28px #72d8cf20}
+@media(max-width:600px){.reaction-watch{width:128px}.reaction-signal.signal-a{left:8%}.reaction-signal.signal-b{right:7%}}
+@media(prefers-reduced-motion:reduce){.reaction-cover:before,.reaction-cover .cover-orbit,.reaction-watch{animation:none!important}}
+.popular-list{display:block!important;max-height:170px;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#83e4e088 #ffffff0b;padding:2px 5px 2px 0!important}
+.popular-list li{margin-bottom:6px}
+.popular-list::-webkit-scrollbar{width:6px}.popular-list::-webkit-scrollbar-track{background:#ffffff0b;border-radius:9px}.popular-list::-webkit-scrollbar-thumb{background:linear-gradient(#83e4e0,#b7a0ff);border-radius:9px}
+.popular-board{animation:popularMicroFloat 5.8s ease-in-out infinite!important;will-change:translate}
+@keyframes popularMicroFloat{0%,100%{translate:0 0}50%{translate:0 -5px}}
+@media(prefers-reduced-motion:reduce){.reaction-cover:before,.reaction-cover .cover-orbit,.reaction-emblem,.popular-board{animation:none!important}}
+
+/* DUET — twin-world portal cover */
+.duet-cover{isolation:isolate;overflow:hidden!important;background:radial-gradient(ellipse at 50% 42%,#315c83 0,#1a3155 48%,#11172f 100%)!important}
+.duet-cover:before{content:"";position:absolute;inset:-20%;z-index:0;background:repeating-radial-gradient(ellipse at center,transparent 0 28px,#9bdcff12 29px 30px,transparent 31px 58px);animation:duetOrbit 28s linear infinite}
+.duet-cover:after{content:"";position:absolute;inset:0;z-index:0;background:linear-gradient(135deg,#7cebdc18,transparent 48%,#b6a2ff20)}
+@keyframes duetOrbit{to{transform:rotate(360deg)}}
+.duet-cover .cover-orbit{z-index:1;border-color:#a7dfff77!important;box-shadow:0 0 0 18px #7ddfff0c,0 0 0 38px #a6a0ff0b,0 0 34px #83dfff2b;animation:duetPulse 4.8s ease-in-out infinite}
+@keyframes duetPulse{0%,100%{transform:scale(1) rotate(-5deg);opacity:.7}50%{transform:scale(1.08) rotate(5deg);opacity:1}}
+.duet-art{position:absolute;z-index:2;inset:10% 0 24%;display:grid;place-items:center}
+.duet-portals{position:relative;width:clamp(190px,27vw,235px);height:130px;display:flex;align-items:center;justify-content:space-between}
+.duet-portal{width:78px;height:108px;border:3px solid #8ff4df;border-radius:50%;transform:rotate(-12deg);box-shadow:0 0 18px #78f3d977,inset 0 0 18px #78f3d933;display:grid;place-items:center;color:#d7fff5;font-size:27px;font-weight:1000;background:radial-gradient(ellipse,#8ff4df24,transparent 65%);animation:duetFloat 3.5s ease-in-out infinite}
+.duet-portal.b{border-color:#c0aaff;color:#e5dcff;box-shadow:0 0 18px #b7a0ff88,inset 0 0 18px #b7a0ff33;transform:rotate(12deg);animation-delay:.7s}
+.duet-link{position:absolute;left:50%;top:50%;width:75px;height:2px;transform:translate(-50%,-50%);background:linear-gradient(90deg,#8ff4df,#c0aaff);box-shadow:0 0 12px #a8c9ff}
+.duet-link:after{content:"✦";position:absolute;left:50%;top:50%;transform:translate(-50%,-58%);font-size:19px;color:#fff}
+@keyframes duetFloat{0%,100%{translate:0 0}50%{translate:0 -8px}}
+.duet-cover .cover-title{z-index:3;color:#effbff;text-shadow:0 3px 20px #07132b}.duet-cover .cover-title b{color:#a9a4ff}
+.duet-cover .cover-play{z-index:4;background:linear-gradient(145deg,#aaf5df,#c5b5ff);color:#172544;box-shadow:0 0 22px #a7dfff77}
+.game-card:has(.duet-cover):hover{border-color:#a6dfff99;box-shadow:0 22px 55px #0005,0 0 28px #8abfff25}
+@media(prefers-reduced-motion:reduce){.duet-cover:before,.duet-cover .cover-orbit,.duet-portal{animation:none!important}}
+
+
+/* COLOR BY NUMBER — creative studio cover */
+.coloring-cover{isolation:isolate;overflow:hidden!important;background:radial-gradient(ellipse at 50% 38%,#5b6390 0,#303c68 48%,#18243d 100%)!important}
+.coloring-cover:before{content:"";position:absolute;inset:-20%;z-index:0;background:repeating-radial-gradient(circle at center,transparent 0 25px,#f7d8ff10 26px 27px,transparent 28px 52px);animation:coloringHalo 30s linear infinite}
+@keyframes coloringHalo{to{transform:rotate(360deg)}}
+.coloring-cover .cover-orbit{z-index:1;border-color:#f5d5ff77!important;box-shadow:0 0 0 18px #ffd7ef0c,0 0 0 38px #b8f4e70b,0 0 34px #f7b8e933}
+.coloring-art{position:absolute;z-index:2;inset:8% 0 22%;display:grid;place-items:center}
+.coloring-sheet{position:relative;width:clamp(150px,21vw,190px);height:clamp(116px,16vw,145px);border:1px solid #fff9;border-radius:18px;background:linear-gradient(145deg,#fffdf5,#e9e5ff);box-shadow:0 18px 35px #07152b99,0 0 28px #f5d2ff55;transform:rotate(-7deg);display:grid;place-items:center;animation:coloringSheetFloat 4s ease-in-out infinite}
+.coloring-sheet:before,.coloring-sheet:after{content:"";position:absolute;width:55px;height:55px;border:2px solid #40516b;border-radius:48% 52% 60% 40%;background:#fff;top:20px}
+.coloring-sheet:before{left:24px;transform:rotate(-28deg)}.coloring-sheet:after{right:24px;transform:rotate(28deg)}
+.coloring-flower{position:relative;z-index:1;color:#ed8ab5;font-size:53px;text-shadow:2px 2px 0 #40516b}
+.coloring-sheet small{position:absolute;bottom:10px;color:#53617b;font-size:7px;font-weight:1000;letter-spacing:2px}
+.paint-dot{position:absolute;z-index:2;width:14px;height:14px;border:2px solid #fff;border-radius:50%;box-shadow:0 2px 7px #26324c55}
+.p1{top:13px;left:13px;background:#ffb8c9}.p2{top:13px;right:13px;background:#9de5d0}.p3{bottom:13px;left:13px;background:#f7d77d}.p4{bottom:13px;right:13px;background:#b6a7ff}
+@keyframes coloringSheetFloat{0%,100%{translate:0 0;rotate:-1deg}50%{translate:0 -8px;rotate:1deg}}
+.coloring-cover .cover-title{z-index:3;color:#fff6ff;text-shadow:0 3px 20px #1a2344}.coloring-cover .cover-title b{color:#bff6e4}
+.coloring-cover .cover-play{z-index:4;background:linear-gradient(145deg,#ffd0e7,#a9f2db);color:#24314d;box-shadow:0 0 22px #f7c5e977}
+.game-card:has(.coloring-cover):hover{border-color:#f5c8e899;box-shadow:0 22px 55px #0005,0 0 28px #eaa9e51f}
+@media(prefers-reduced-motion:reduce){.coloring-cover:before,.coloring-sheet{animation:none!important}}
+
+
+/* HUB GAME BANNERS — clear illustrated in-game previews */
+.duet-cover,.coloring-cover{isolation:isolate;overflow:hidden!important}
+.duet-cover{background:radial-gradient(ellipse at 50% 38%,#286f78 0,#183b56 48%,#111d37 100%)!important}
+.duet-cover:before,.coloring-cover:before{content:"";position:absolute;inset:-15%;z-index:0;pointer-events:none;opacity:.6;background:repeating-radial-gradient(circle at center,transparent 0 29px,#ffffff0c 30px 31px,transparent 32px 60px);animation:hubPreviewOrbit 32s linear infinite}
+@keyframes hubPreviewOrbit{to{transform:rotate(360deg)}}
+.duet-cover .cover-orbit,.coloring-cover .cover-orbit{z-index:1;border-color:#ffffff42!important;box-shadow:0 0 0 18px #ffffff08,0 0 0 38px #ffffff05,0 0 34px #8cebd733}
+.duet-cover .duet-art{position:absolute;z-index:2;inset:9% 0 25%;display:grid;place-items:center}
+.duet-preview{position:relative;display:flex;align-items:center;justify-content:center;gap:9px;width:88%;max-width:340px;transform:perspective(700px) rotateX(5deg)}
+.duet-world-card{position:relative;flex:1;min-width:0;padding:11px 10px 12px;border:1px solid #ffffff50;border-radius:15px;background:linear-gradient(145deg,#ffffff25,#ffffff0b);box-shadow:0 16px 30px #06122699,inset 0 1px #ffffff45;backdrop-filter:blur(7px)}
+.world-a{transform:rotate(-5deg);border-color:#8af0d688}.world-b{transform:rotate(5deg);border-color:#c4a9ff88}
+.world-caption{display:block;margin-bottom:8px;text-align:center;font-size:8px;font-weight:1000;letter-spacing:2px;color:#a8f4df}
+.world-b .world-caption{color:#d4c2ff}
+.tile-board{display:grid;grid-template-columns:repeat(4,1fr);gap:3px;aspect-ratio:1.25}
+.tile-board i{position:relative;border:1px solid #ffffff17;border-radius:4px;background:linear-gradient(145deg,#d8f8ed,#85cfc1);box-shadow:inset 0 -3px #397f7b55}
+.world-b .tile-board i{background:linear-gradient(145deg,#e9ddff,#a995e0);box-shadow:inset 0 -3px #685c9c55}
+.tile-board i.wall{background:linear-gradient(145deg,#324d68,#172a48);box-shadow:inset 0 1px #ffffff2a}
+.tile-board i.player:after{content:"";position:absolute;inset:19%;border-radius:50%;background:#fff3a4;border:2px solid #fff;box-shadow:0 0 12px #fff2a9}
+.tile-board i.portal:after{content:"";position:absolute;inset:14%;border:2px solid #9fffe8;border-radius:50%;box-shadow:0 0 10px #8fffe9}
+.world-b .tile-board i.portal:after{border-color:#e3c4ff;box-shadow:0 0 10px #d7b5ff}
+.duet-sync{z-index:3;flex:0 0 30px;display:grid;place-items:center;width:30px;height:30px;border:1px solid #ffffff55;border-radius:50%;background:#142c47;color:#f3ffff;font-size:17px;box-shadow:0 5px 14px #0006}
+.preview-caption{position:absolute;z-index:3;bottom:9%;left:0;right:0;text-align:center;color:#c6e9ee;font-size:7px;font-weight:1000;letter-spacing:2px;text-shadow:0 2px 8px #071629}
+.duet-cover .cover-title,.coloring-cover .cover-title{z-index:3;text-shadow:0 3px 20px #09152b}
+.duet-cover .cover-title b{color:#9df4dc}.duet-cover .cover-label{z-index:3;color:#a8f3df}.duet-cover .cover-play{z-index:4;background:linear-gradient(145deg,#c8fff0,#70d9c8);color:#103447;box-shadow:0 0 22px #6cebd477}
+.game-card:has(.duet-cover):hover{border-color:#8af0d6aa;box-shadow:0 22px 55px #0005,0 0 28px #49d6c51f}
+.coloring-cover{background:radial-gradient(ellipse at 50% 38%,#70548d 0,#40345f 48%,#1c2341 100%)!important}
+.coloring-cover .cover-label{z-index:3;color:#f2d7ff}
+.coloring-cover .coloring-art{position:absolute;z-index:2;inset:7% 0 24%;display:grid;place-items:center}
+.coloring-preview{position:relative;display:flex;align-items:center;justify-content:center;gap:13px;width:88%;max-width:330px}
+.coloring-sheet{position:relative;width:166px;height:132px;display:grid;place-items:center;border:1px solid #ffffffcc;border-radius:14px;background:linear-gradient(145deg,#fffef9,#e8e9ff);box-shadow:0 18px 35px #07152b99,0 0 28px #f5d2ff44;transform:rotate(-6deg);animation:coloringSheetFloat 4s ease-in-out infinite}
+.coloring-sheet small{position:absolute;bottom:8px;color:#58617c;font-size:6px;font-weight:1000;letter-spacing:1.5px}
+.coloring-scene{position:relative;width:118px;height:82px;overflow:hidden;border:2px solid #44516a;border-radius:9px;background:linear-gradient(#cceaff 0 56%,#fff 56%);box-shadow:inset 0 0 0 3px #fff}
+.scene-sun{position:absolute;top:8px;right:15px;width:15px;height:15px;border-radius:50%;background:#ffd778;box-shadow:0 0 0 4px #ffe6a855}
+.scene-hill{position:absolute;bottom:-20px;width:95px;height:53px;border-radius:50% 50% 0 0}
+.hill-a{left:-12px;background:linear-gradient(145deg,#a6e6cf,#60b99f)}.hill-b{right:-22px;bottom:-27px;background:linear-gradient(145deg,#c8b5ff,#8b78d0)}
+.scene-flower{position:absolute;left:42px;bottom:7px;color:#f08db8;font-size:28px;text-shadow:1px 1px #5c5574}
+.color-palette{display:grid;grid-template-columns:repeat(2,18px);gap:7px;padding:9px;border:1px solid #ffffff44;border-radius:12px;background:#ffffff18;box-shadow:0 12px 25px #10142d66;transform:rotate(8deg)}
+.color-palette i{width:18px;height:18px;border:2px solid #ffffffbb;border-radius:50%;box-shadow:0 3px 6px #18223c55}
+.color-palette i:nth-child(1){background:#f3a5bd}.color-palette i:nth-child(2){background:#f4cf78}.color-palette i:nth-child(3){background:#8fd5b8}.color-palette i:nth-child(4){background:#8ebbe9}.color-palette i:nth-child(5){background:#b7a5e8}.color-palette i:nth-child(6){background:#e99b72}
+.coloring-cover .cover-title b{color:#bff6e4}.coloring-cover .cover-play{z-index:4;background:linear-gradient(145deg,#ffd0e7,#a9f2db);color:#24314d;box-shadow:0 0 22px #f7c5e977}
+.game-card:has(.coloring-cover):hover{border-color:#f5c8e899;box-shadow:0 22px 55px #0005,0 0 28px #eaa9e51f}
+.duet-cover:hover .duet-preview,.coloring-cover:hover .coloring-preview{transform:perspective(700px) rotateX(0) scale(1.035);transition:transform .35s}
+@media(max-width:600px){.duet-preview{gap:6px;width:92%}.duet-world-card{padding:8px 7px 9px;border-radius:11px}.duet-sync{flex-basis:25px;width:25px;height:25px;font-size:14px}.tile-board{gap:2px}.preview-caption{font-size:6px;letter-spacing:1.2px}.coloring-preview{gap:9px}.coloring-sheet{width:145px;height:116px}.coloring-scene{width:105px;height:72px}.color-palette{grid-template-columns:repeat(2,15px);gap:5px;padding:7px}.color-palette i{width:15px;height:15px}}
+@media(prefers-reduced-motion:reduce){.duet-cover:before,.coloring-cover:before,.coloring-sheet{animation:none!important}.duet-cover:hover .duet-preview,.coloring-cover:hover .coloring-preview{transition:none}}
+
+
+/* COLORING BANNER V2 — bold paper-and-palette illustration */
+.coloring-cover{background:radial-gradient(ellipse at 50% 35%,#a65e91 0,#563b79 48%,#1b2442 100%)!important;isolation:isolate;overflow:hidden!important}
+.coloring-cover:before{opacity:.42;background:repeating-radial-gradient(circle at 50% 45%,transparent 0 30px,#ffe6ff18 31px 32px,transparent 33px 62px)}
+.coloring-cover .cover-orbit{border-color:#ffd9f477!important;box-shadow:0 0 0 18px #ffd9f40b,0 0 0 38px #ffd9f407,0 0 36px #ffb7e944}
+.coloring-art-v2{position:absolute;z-index:2;inset:5% 0 23%;display:flex;align-items:center;justify-content:center;gap:12px;width:100%}
+.coloring-paper-v2{position:relative;width:clamp(190px,27vw,235px);padding:9px 11px 8px;border:2px solid #fff;border-radius:13px;background:linear-gradient(145deg,#fffef8,#eaf5ff);box-shadow:0 18px 35px #090d2699,0 0 25px #fff7;transform:rotate(-5deg);animation:paperV2Float 4s ease-in-out infinite}
+.paper-top,.paper-bottom{display:flex;align-items:center;justify-content:space-between;color:#35516a;font-size:7px;font-weight:1000;letter-spacing:1.4px}.paper-top{padding:0 2px 5px;border-bottom:1px dashed #9eb4c5}.paper-top b{color:#d27da6}.coloring-picture-v2{display:block;width:100%;height:auto;margin:5px 0 3px;border:1px solid #d9e4e9;border-radius:7px;background:#f9fcff}.paper-bottom{padding-top:4px;border-top:1px dashed #9eb4c5;font-size:6px}.paper-bottom span{color:#e88ab2;font-size:11px}
+.coloring-tools-v2{position:relative;display:flex;flex-direction:column;align-items:center;gap:7px;padding:10px 9px;border:1px solid #ffffff55;border-radius:15px;background:linear-gradient(145deg,#ffffff2b,#ffffff0c);box-shadow:0 14px 28px #11102d77;transform:rotate(7deg)}
+.brush-v2{font-size:29px;filter:drop-shadow(0 4px 5px #090d2866);transform:rotate(-24deg)}.palette-v2{display:grid;grid-template-columns:repeat(2,17px);gap:6px;padding:7px;border:1px solid #ffffff70;border-radius:10px;background:#f7f7ff}.palette-v2 i{width:17px;height:17px;border:2px solid #fff;border-radius:50%;box-shadow:0 2px 4px #14233b44}.palette-v2 i:nth-child(1){background:#f18db2}.palette-v2 i:nth-child(2){background:#ffd16e}.palette-v2 i:nth-child(3){background:#72cba9}.palette-v2 i:nth-child(4){background:#78bce9}.palette-v2 i:nth-child(5){background:#a995e8}.palette-v2 i:nth-child(6){background:#f39a69}.palette-v2 i:nth-child(7){background:#6c819d}.palette-v2 i:nth-child(8){background:#f4f6fb}.coloring-tools-v2>span{color:#fbeaff;font-size:5px;font-weight:1000;letter-spacing:1.1px;white-space:nowrap}.coloring-spark-v2{position:absolute;color:#ffe3a3;text-shadow:0 0 13px #ffd77c;font-size:17px;animation:colorSparkV2 2.6s ease-in-out infinite}.coloring-spark-v2.spark-a{left:10%;top:12%}.coloring-spark-v2.spark-b{right:9%;bottom:12%;animation-delay:1.3s}@keyframes paperV2Float{0%,100%{translate:0 0;rotate:-1deg}50%{translate:0 -7px;rotate:1deg}}@keyframes colorSparkV2{50%{opacity:.35;transform:scale(.7) rotate(45deg)}}
+.coloring-cover .cover-title{z-index:3;color:#fff4ff;text-shadow:0 3px 20px #21102f}.coloring-cover .cover-title b{color:#baf6df}.coloring-cover .cover-label{z-index:3;color:#ffe2f5}.coloring-cover .cover-play{z-index:4;background:linear-gradient(145deg,#ffe0f2,#aaf2d9);color:#25334c;box-shadow:0 0 22px #f8bde877}.game-card:has(.coloring-cover):hover{border-color:#f7c4e9aa;box-shadow:0 22px 55px #0005,0 0 28px #eaa9e52b}.coloring-cover:hover .coloring-paper-v2{transform:rotate(-2deg) translateY(-4px) scale(1.035);transition:transform .35s}.coloring-cover:hover .coloring-tools-v2{transform:rotate(2deg) translateY(-3px);transition:transform .35s}
+@media(max-width:600px){.coloring-art-v2{gap:8px;inset:7% 0 24%}.coloring-paper-v2{width:clamp(165px,53vw,205px);padding:7px 8px 6px}.coloring-tools-v2{padding:7px 6px;gap:5px}.brush-v2{font-size:23px}.palette-v2{grid-template-columns:repeat(2,14px);gap:4px;padding:5px}.palette-v2 i{width:14px;height:14px}.coloring-tools-v2>span{font-size:4px;letter-spacing:.6px}}
+@media(prefers-reduced-motion:reduce){.coloring-paper-v2,.coloring-spark-v2{animation:none!important}}
+
+/* GRAVI-LABYRINTH GAME CARD */
+.gravity-cover{isolation:isolate;overflow:hidden!important;background:radial-gradient(ellipse at 50% 40%,#345b91 0,#1c315d 48%,#10182f 100%)!important}.gravity-cover:before{content:"";position:absolute;inset:-20%;z-index:0;background:repeating-radial-gradient(ellipse at center,transparent 0 28px,#a8d7ff12 29px 30px,transparent 31px 58px);animation:gravityOrbit 26s linear infinite}@keyframes gravityOrbit{to{transform:rotate(360deg)}}.gravity-cover .cover-orbit{z-index:1;border-color:#a9d9ff66!important;box-shadow:0 0 0 18px #85c7ff0c,0 0 0 38px #85c7ff08,0 0 34px #6abaff33}.gravity-art{position:absolute;z-index:2;inset:8% 0 23%;display:grid;place-items:center}.gravity-board-mini{width:clamp(145px,21vw,190px);aspect-ratio:1;display:grid;grid-template-columns:repeat(4,1fr);gap:5px;padding:10px;border:1px solid #c8e8ff66;border-radius:17px;background:linear-gradient(145deg,#152b4c,#263d68);box-shadow:0 18px 36px #050d24aa,inset 0 1px #fff3;transform:rotate(-7deg);animation:gravityFloat 4s ease-in-out infinite}.gravity-board-mini i{display:grid;place-items:center;border:1px solid #ffffff20;border-radius:6px;background:linear-gradient(145deg,#a8d9f2,#659bc5);box-shadow:inset 0 -3px #315a85;font-style:normal;color:#fff}.gravity-board-mini i.g-wall{background:linear-gradient(145deg,#53617f,#283655);box-shadow:inset 0 1px #ffffff25}.gravity-board-mini i.g-crystal{color:#baffef;text-shadow:0 0 12px #79ffe3;font-size:19px}.gravity-board-mini i.g-player{color:#ffe18c;text-shadow:0 0 13px #ffe18c;font-size:22px}.gravity-board-mini i.g-portal{color:#d9baff;text-shadow:0 0 14px #caa0ff;font-size:23px}.gravity-arrow{position:absolute;right:17%;top:6%;font-size:38px;color:#b7f5ff;text-shadow:0 0 20px #70dfff;animation:gravitySpin 7s linear infinite}.gravity-orb{position:absolute;left:15%;bottom:6%;font-size:24px;color:#ffe29a;text-shadow:0 0 17px #ffd477;animation:gravityPulse 2s ease-in-out infinite}@keyframes gravityFloat{50%{translate:0 -7px;rotate:2deg}}@keyframes gravitySpin{to{transform:rotate(360deg)}}@keyframes gravityPulse{50%{transform:scale(1.3);opacity:.65}}.gravity-cover .cover-title{z-index:3;color:#edf7ff}.gravity-cover .cover-title b{color:#a6f1df}.gravity-cover .cover-label{z-index:3;color:#c3e8ff}.gravity-cover .cover-play{z-index:4;background:linear-gradient(145deg,#c8f7ff,#9ee8d7);color:#172d4a;box-shadow:0 0 22px #79dcff66}.game-card:has(.gravity-cover):hover{border-color:#9bdcff99;box-shadow:0 22px 55px #0005,0 0 28px #60bfff22}@media(max-width:600px){.gravity-board-mini{width:145px;gap:4px;padding:8px}.gravity-arrow{font-size:29px}}@media(prefers-reduced-motion:reduce){.gravity-cover:before,.gravity-board-mini,.gravity-arrow,.gravity-orb{animation:none!important}}
+
+
+/* NEON SNAKE arcade card */
+.snake-cover{isolation:isolate;overflow:hidden!important;background:radial-gradient(ellipse at 50% 40%,#255e68 0,#20254f 50%,#11152f 100%)!important}.snake-cover:before{content:"";position:absolute;inset:-20%;z-index:0;background:repeating-linear-gradient(0deg,#8dffe509 0 1px,transparent 1px 8px),repeating-linear-gradient(90deg,#8dffe509 0 1px,transparent 1px 8px);transform:perspective(220px) rotateX(18deg) scale(1.3)}.snake-cover .cover-orbit{border-color:#8dffe566!important;box-shadow:0 0 0 18px #65ffdf0c,0 0 0 38px #65ffdf08,0 0 35px #65ffdf33}.snake-art{position:absolute;z-index:2;inset:7% 0 22%;display:grid;place-items:center}.snake-screen{position:relative;width:clamp(175px,25vw,220px);padding:10px;border:2px solid #83ffe2aa;border-radius:13px;background:linear-gradient(145deg,#0c2034,#132a3e);box-shadow:0 15px 36px #0009,0 0 22px #5bffe944;transform:rotate(-5deg);animation:snakeCardFloat 4s ease-in-out infinite}.snake-grid-mini{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;padding:5px;border-radius:6px;background:#071725}.snake-grid-mini i{aspect-ratio:1;border-radius:3px;background:#17354a}.snake-grid-mini .sn-body{background:linear-gradient(135deg,#6affcf,#16b9a4);box-shadow:0 0 8px #5effcf99}.snake-grid-mini .sn-head{display:grid;place-items:center;background:#b7ffe9;color:#0c4c51;font-size:15px;box-shadow:0 0 12px #80ffe7}.snake-grid-mini .sn-food{display:grid;place-items:center;color:#ffe58c;text-shadow:0 0 10px #ffe58c}.snake-grid-mini .sn-portal{display:grid;place-items:center;color:#d6a4ff;text-shadow:0 0 10px #bb7dff}.mini-score{display:block;padding-top:7px;color:#80b9c6;font-size:6px;font-weight:1000;letter-spacing:2px}.mini-score b{float:right;color:#9affdf}.snake-bolt,.snake-pixel{position:absolute;color:#b4ffe7;text-shadow:0 0 17px #63ffe2;font-size:30px}.snake-bolt{right:15%;top:5%;animation:snakeBlink 1.6s infinite}.snake-pixel{left:13%;bottom:3%;font-size:18px}@keyframes snakeCardFloat{50%{translate:0 -6px;rotate:-2deg}}@keyframes snakeBlink{50%{opacity:.35;transform:scale(.8)}}.snake-cover .cover-title{z-index:3;color:#effffb}.snake-cover .cover-title b{color:#84ffda}.snake-cover .cover-label{z-index:3;color:#9fffe8}.snake-cover .cover-play{z-index:4;background:linear-gradient(145deg,#b5ffe9,#79dfff);color:#12334a;box-shadow:0 0 22px #6bffe777}.game-card:has(.snake-cover):hover{border-color:#8dffe5aa;box-shadow:0 22px 55px #0005,0 0 28px #65ffdf2b}@media(max-width:600px){.snake-screen{width:175px}.snake-grid-mini{gap:3px}}@media(prefers-reduced-motion:reduce){.snake-screen,.snake-bolt{animation:none!important}}
+
+
+/* NEON SNAKE — MATCHING HUB PROMO BANNER */
+.snake-cover{background:radial-gradient(ellipse at 50% 48%,#135b59 0,#102c43 46%,#09152b 100%)!important;isolation:isolate;overflow:hidden}
+.snake-cover:before{content:"";position:absolute;inset:-30%;z-index:0;background:repeating-linear-gradient(0deg,transparent 0 17px,#6affdc0b 18px 19px),repeating-linear-gradient(90deg,transparent 0 17px,#6affdc0b 18px 19px);transform:perspective(280px) rotateX(48deg) scale(1.5);animation:snakeGridDrift 12s linear infinite}
+.snake-cover:after{content:"";position:absolute;inset:0;z-index:0;background:radial-gradient(circle at 50% 45%,transparent 0 22%,#06142670 82%),linear-gradient(135deg,#5fffe014,transparent 52%,#a77aff18)}
+@keyframes snakeGridDrift{to{background-position:0 38px,38px 0}}
+.snake-cover .cover-orbit{z-index:1;border-color:#73ffe15c!important;box-shadow:0 0 0 20px #55ffe00b,0 0 0 42px #55ffe008,0 0 35px #55ffe01c;animation:snakeOrbit 8s linear infinite}
+@keyframes snakeOrbit{to{transform:rotate(360deg)}}
+.snake-art{z-index:2;filter:drop-shadow(0 0 18px #56ffe044);transform:translateY(0);animation:snakeFloat 3s ease-in-out infinite}
+@keyframes snakeFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+.snake-screen{border:1px solid #8affdc88!important;background:linear-gradient(145deg,#0b2633,#111b32)!important;box-shadow:0 0 0 5px #64ffe00b,0 0 30px #51ffe02b!important}
+.snake-grid-mini i.sn-body{background:linear-gradient(135deg,#7affd8,#20bca2)!important;box-shadow:0 0 12px #57ffce!important}
+.snake-grid-mini i.sn-head{background:#e5fff6!important;color:#0c4b4a!important;box-shadow:0 0 16px #6dffe0!important;animation:snakeHeadPulse 1.1s ease-in-out infinite}
+@keyframes snakeHeadPulse{50%{transform:scale(1.18);filter:brightness(1.3)}}
+.snake-grid-mini i.sn-food{color:#ffe18a!important;text-shadow:0 0 13px #ffe18a;animation:sparkTwinkle 1.4s ease-in-out infinite}
+.snake-grid-mini i.sn-portal{color:#c6a4ff!important;text-shadow:0 0 14px #c6a4ff;animation:snakePortal 3s linear infinite}
+@keyframes snakePortal{to{transform:rotate(360deg)}}
+.snake-cover .cover-title{z-index:2;color:#eafffa;text-shadow:0 3px 18px #04131f}.snake-cover .cover-title b{color:#83ffda}
+.snake-cover .cover-label{z-index:2;color:#a7ffea}
+.snake-cover .cover-play{z-index:3;background:linear-gradient(145deg,#d9fff3,#65e8c5)!important;color:#07352f!important;box-shadow:0 0 24px #5affce77}
+.game-card:has(.snake-cover):hover{border-color:#5dffcf80;box-shadow:0 22px 55px #0005,0 0 30px #27cda51f}
+@media(prefers-reduced-motion:reduce){.snake-cover:before,.snake-cover .cover-orbit,.snake-art,.snake-grid-mini i.sn-head,.snake-grid-mini i.sn-food,.snake-grid-mini i.sn-portal{animation:none!important}}
+
+/* FOREST POST — warm illustrated woodland cover */
+.forest-cover{isolation:isolate;overflow:hidden!important;background:radial-gradient(ellipse at 50% 38%,#dce9b5 0,#93b17b 48%,#526f54 100%)!important}
+.forest-cover:before{content:"";position:absolute;inset:0;z-index:0;background:radial-gradient(circle at 20% 20%,#fff8d655 0 2px,transparent 3px),radial-gradient(circle at 80% 30%,#fff8d655 0 2px,transparent 3px),linear-gradient(180deg,#fff4c51a,transparent 55%)}
+.forest-cover .cover-orbit{z-index:1;border-color:#fff2c877!important;box-shadow:0 0 0 18px #fff2c822,0 0 0 38px #fff2c811}
+.forest-cover-art{position:absolute;z-index:2;inset:12% 5% 25%;display:flex;align-items:center;justify-content:center}
+.forest-path{position:absolute;left:18%;right:18%;bottom:0;height:38%;border-radius:50% 50% 0 0;background:linear-gradient(90deg,#c6a77b,#ead5a8,#b9956c);transform:perspective(130px) rotateX(16deg);box-shadow:0 -5px 0 #f4e5be55}
+.forest-tree{position:absolute;font-size:clamp(42px,7vw,68px);filter:drop-shadow(0 8px 4px #354b3044)}.tree-one{left:8%;top:8%}.tree-two{right:7%;top:4%}
+.forest-gopher{position:relative;z-index:3;font-size:clamp(72px,11vw,102px);filter:drop-shadow(0 12px 7px #3b4c3044);animation:forestGopherBob 2.8s ease-in-out infinite}
+.forest-acorn{position:absolute;z-index:4;left:23%;top:28%;font-size:30px;filter:drop-shadow(0 5px 4px #354b3044);animation:forestAcornFloat 3.4s ease-in-out infinite}
+.forest-letter{position:absolute;z-index:4;right:22%;top:15%;display:grid;place-items:center;width:36px;height:32px;border-radius:7px;background:#fff4d8;color:#bd7047;font-size:22px;box-shadow:0 6px 12px #394a3833;transform:rotate(12deg);animation:forestLetterFloat 3s ease-in-out infinite}
+.forest-flower{position:absolute;bottom:4%;left:20%;font-size:26px;filter:drop-shadow(0 4px 3px #435d3444)}
+@keyframes forestGopherBob{50%{transform:translateY(-8px) rotate(-2deg)}}@keyframes forestAcornFloat{50%{transform:translateY(-9px) rotate(12deg)}}@keyframes forestLetterFloat{50%{transform:translateY(-7px) rotate(4deg)}}
+.forest-cover .cover-title{z-index:4;color:#fff9e8;text-shadow:0 3px 15px #30462f}.forest-cover .cover-title b{color:#ffe2a0}.forest-cover .cover-label{z-index:4;color:#f7ffe5}.forest-cover .cover-play{z-index:5;background:linear-gradient(145deg,#fff4d4,#e9bd79);color:#4d633f;box-shadow:0 0 20px #fff2c877}
+.game-card:has(.forest-cover):hover{border-color:#cce0a5;box-shadow:0 22px 55px #0005,0 0 28px #b8d28b35}
+@media(prefers-reduced-motion:reduce){.forest-gopher,.forest-letter,.forest-acorn{animation:none!important}}
+
+/* Reimagined Forest Meadow feature banner */
+.forest-cover{min-height:280px!important;isolation:isolate;overflow:hidden!important;background:linear-gradient(180deg,#b7d7a1 0%,#80a878 48%,#42634e 100%)!important;border:1px solid #d6e8b4!important;box-shadow:inset 0 1px #ffffff88,0 18px 42px #1d302a35!important}
+.forest-cover:before{content:"";position:absolute;inset:0;z-index:0;background:radial-gradient(ellipse at 50% 12%,#fff4c988,transparent 40%),linear-gradient(180deg,transparent 35%,#294b3c55 100%),radial-gradient(circle at 13% 25%,#fff9d9 0 1px,transparent 2px),radial-gradient(circle at 83% 17%,#fff9d9 0 2px,transparent 3px)}
+.forest-cover:after{content:"";position:absolute;z-index:1;left:-8%;right:-8%;bottom:18%;height:42%;border-radius:50% 50% 0 0;background:linear-gradient(180deg,#c9d99c,#8eae79);box-shadow:0 -12px 35px #e8efc555}
+.forest-cover .cover-orbit{z-index:1;top:35%;border-color:#fff4c977!important;box-shadow:0 0 0 22px #fff4c922,0 0 0 48px #fff4c911;animation:forestOrbit 28s linear infinite}
+.forest-cover-art{position:absolute;z-index:2;inset:5% 4% 23%;display:flex;align-items:center;justify-content:center}
+.forest-path{position:absolute;z-index:0;left:28%;right:28%;bottom:-9%;height:62%;border-radius:50% 50% 0 0;background:linear-gradient(90deg,#b38b61,#ead7a5 48%,#b58d61);transform:perspective(150px) rotateX(18deg);box-shadow:0 -6px 0 #fff0c477,0 0 28px #496b4b44}
+.forest-tree{position:absolute;font-size:clamp(52px,8vw,78px);filter:drop-shadow(0 10px 5px #263e2d66);animation:forestTreeSway 5s ease-in-out infinite}
+.forest-tree.tree-one{left:3%;top:4%}.forest-tree.tree-two{right:4%;top:0;animation-delay:-2.2s}
+.forest-gopher{position:relative;z-index:3;font-size:clamp(82px,12vw,112px);filter:drop-shadow(0 14px 8px #263e2d66);animation:forestGopherBob 2.6s ease-in-out infinite}
+.forest-acorn{position:absolute;z-index:4;left:23%;top:28%;font-size:32px;filter:drop-shadow(0 5px 4px #354b3044);animation:forestAcornFloat 3.4s ease-in-out infinite}
+.forest-letter{position:absolute;z-index:4;right:20%;top:13%;display:grid;place-items:center;width:40px;height:35px;border-radius:9px;background:#fff5dd;color:#bd7047;font-size:23px;box-shadow:0 8px 16px #394a3855;transform:rotate(12deg);animation:forestLetterFloat 3s ease-in-out infinite}
+.forest-flower{position:absolute;z-index:3;bottom:0;left:17%;font-size:29px;filter:drop-shadow(0 4px 3px #435d3444);animation:flowerTilt 4s ease-in-out infinite}
+.forest-cover .cover-label{z-index:5;top:17px;left:18px;padding:7px 11px;border:1px solid #fff7d877;border-radius:99px;background:#385b47aa;color:#fff9e7;backdrop-filter:blur(8px);font-size:9px;letter-spacing:1.5px}
+.forest-cover .cover-title{z-index:5;left:25px;bottom:23px;color:#fff9e8;text-shadow:0 3px 18px #203d30;line-height:.94;font-size:clamp(27px,4vw,42px);letter-spacing:1px}
+.forest-cover .cover-title b{color:#ffe4a3}
+.forest-cover .cover-play{z-index:6;right:22px;bottom:24px;background:linear-gradient(145deg,#fff4d4,#e9bd79);color:#4d633f;box-shadow:0 0 0 7px #fff2c833,0 8px 20px #243e3066;transition:transform .25s}
+.forest-cover:hover .cover-play{transform:translateY(-4px) scale(1.08)}
+.forest-cover .cover-spark{z-index:4;color:#fff0ba;text-shadow:0 0 14px #fff4c9;animation:forestSparkle 2.8s ease-in-out infinite}
+.forest-cover .spark-right{animation-delay:-1.4s}
+@keyframes forestOrbit{to{transform:translate(-50%,-50%) rotate(360deg)}}
+@keyframes forestTreeSway{0%,100%{transform:rotate(-2deg)}50%{transform:rotate(2deg)}}
+@keyframes flowerTilt{50%{transform:rotate(12deg) translateY(-3px)}}
+@keyframes forestSparkle{50%{opacity:.35;transform:scale(.65) rotate(35deg)}}
+.game-card:has(.forest-cover):hover{border-color:#cce0a5;box-shadow:0 22px 55px #0005,0 0 28px #b8d28b35}
+@media(max-width:600px){.forest-cover{min-height:245px!important}.forest-cover .cover-title{left:17px;bottom:18px}.forest-cover .cover-play{right:16px;bottom:17px}}
+@media(prefers-reduced-motion:reduce){.forest-cover *{animation:none!important;transition:none!important}}
+
+/* FOREST MEADOW CARD — illustrated storybook scene refresh */
+.forest-cover{position:relative;isolation:isolate;overflow:hidden!important;background:#83b98b!important;border:1px solid #b8e6bc55}
+.forest-cover:before{content:"";position:absolute;inset:0;z-index:0;background:linear-gradient(180deg,#d6fff02c,transparent 45%),radial-gradient(ellipse at 50% 78%,#f4e4a844,transparent 48%);pointer-events:none}
+.forest-cover:after{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,transparent 40%,#173d3455 100%);pointer-events:none}
+.forest-cover .cover-orbit{z-index:2;border-color:#fff4c988!important;box-shadow:0 0 0 18px #fff4c91a,0 0 0 38px #fff4c90d,0 0 35px #fff0bd35;animation:meadowHalo 8s ease-in-out infinite}
+.forest-cover-scene{position:absolute!important;inset:0!important;z-index:2!important;display:block!important;overflow:hidden}
+.forest-landscape{width:100%;height:100%;display:block;overflow:visible}
+.cover-timka{transform-box:fill-box;transform-origin:center bottom;animation:timkaCoverHop 3.2s ease-in-out infinite}
+.cover-pines{transform-origin:center bottom;animation:meadowTreeSway 5.8s ease-in-out infinite}
+.cover-oak{transform-origin:bottom center;animation:meadowTreeSway 6.5s ease-in-out infinite reverse}
+.cover-envelope{transform-box:fill-box;transform-origin:center;animation:envelopeDrift 3.7s ease-in-out infinite}
+.cover-acorn{transform-box:fill-box;transform-origin:center;animation:acornDrift 4.2s ease-in-out infinite}
+.cover-flower{transform-box:fill-box;transform-origin:center;animation:flowerSway 3.3s ease-in-out infinite}
+.cover-fireflies{animation:fireflyBlink 2.6s ease-in-out infinite}
+.forest-cover .cover-label{z-index:5;color:#f5ffe8;text-shadow:0 2px 8px #214b39aa;letter-spacing:1.6px}
+.forest-cover .cover-title{z-index:5;color:#fffbe9;text-shadow:0 3px 16px #173d34aa;letter-spacing:.03em}
+.forest-cover .cover-title b{color:#ffe39d}
+.forest-cover .cover-spark{z-index:5;color:#fff1b5;text-shadow:0 0 13px #fff3b8;animation:meadowSparkle 2.4s ease-in-out infinite}
+.forest-cover .cover-play{z-index:6;background:linear-gradient(145deg,#fff6d7,#f0c77f)!important;color:#496b4c!important;box-shadow:0 5px 20px #163d3566,0 0 0 5px #fff5d51c;transition:transform .28s,box-shadow .28s}
+.forest-cover:hover .cover-play{transform:translateY(-4px) scale(1.09);box-shadow:0 9px 28px #163d3577,0 0 0 8px #fff5d522}
+.game-card:has(.forest-cover){overflow:hidden;transition:transform .35s cubic-bezier(.2,.8,.2,1),border-color .35s,box-shadow .35s}
+.game-card:has(.forest-cover):hover{transform:translateY(-7px);border-color:#b5e6a8aa;box-shadow:0 25px 60px #0006,0 0 34px #a6d98a24}
+.game-card:has(.forest-cover):hover .forest-landscape{filter:saturate(1.12) brightness(1.04)}
+@keyframes timkaCoverHop{0%,100%{translate:0 0;rotate:-1deg}50%{translate:0 -8px;rotate:1deg}}
+@keyframes meadowTreeSway{0%,100%{rotate:-1deg}50%{rotate:1.3deg}}
+@keyframes envelopeDrift{0%,100%{translate:0 0;rotate:0deg}50%{translate:0 -9px;rotate:-7deg}}
+@keyframes acornDrift{0%,100%{translate:0 0}50%{translate:0 -7px;rotate:9deg}}
+@keyframes flowerSway{50%{rotate:13deg}}
+@keyframes fireflyBlink{0%,100%{opacity:.35}50%{opacity:1}}
+@keyframes meadowHalo{50%{transform:scale(1.06);opacity:1}}
+@keyframes meadowSparkle{0%,100%{opacity:.5;transform:scale(.8)}50%{opacity:1;transform:scale(1.2) rotate(18deg)}}
+@media(max-width:600px){.forest-cover .cover-label{font-size:7px;letter-spacing:1px}.forest-cover-scene{inset:0!important}}
+@media(prefers-reduced-motion:reduce){.forest-cover .cover-orbit,.cover-timka,.cover-pines,.cover-oak,.cover-envelope,.cover-acorn,.cover-flower,.cover-fireflies,.forest-cover .cover-spark{animation:none!important}}
+
+/* FOREST MEADOW — layered mesh-light redesign */
+.forest-cover{
+ background:
+  radial-gradient(ellipse 34% 48% at 52% 34%,rgba(255,244,190,.95) 0%,rgba(255,221,143,.42) 42%,transparent 78%),
+  radial-gradient(ellipse 46% 62% at 8% 12%,rgba(123,205,172,.92) 0%,transparent 74%),
+  radial-gradient(ellipse 42% 58% at 94% 18%,rgba(105,164,126,.94) 0%,transparent 72%),
+  radial-gradient(ellipse 60% 55% at 48% 100%,rgba(40,105,75,.98) 0%,transparent 76%),
+  linear-gradient(145deg,#b9e0b7 0%,#83b88d 48%,#315f4d 100%)!important;
+ border:1px solid #d7efbd88!important;
+ box-shadow:inset 0 1px #ffffffaa, inset 0 -35px 65px #153c3040,0 18px 48px #0b211d66!important;
+}
+.forest-cover:before{
+ background:
+  radial-gradient(ellipse at 50% 0%,#fff9d988,transparent 48%),
+  radial-gradient(ellipse at 12% 75%,#b7e7a044,transparent 40%),
+  radial-gradient(ellipse at 88% 68%,#e9d99b33,transparent 38%),
+  linear-gradient(180deg,#eaffdf12 0%,transparent 42%,#173c3155 100%)!important;
+ backdrop-filter:saturate(1.08);
+}
+.forest-cover:after{
+ background:linear-gradient(180deg,transparent 34%,#183c3155 100%)!important;
+}
+.forest-cover .cover-orbit{
+ border-color:#fff4c9a6!important;
+ box-shadow:0 0 0 20px #fff4c922,0 0 0 46px #fff4c912,0 0 48px #fff0bd55!important;
+}
+.forest-cover-scene{filter:drop-shadow(0 8px 16px #173d3040);transform:scale(1.015);transform-origin:center bottom}
+.forest-cover .cover-label{
+ background:linear-gradient(100deg,#244f3dc9,#3d7255a8);
+ border:1px solid #eaffd766;border-radius:999px;padding:7px 12px;
+ box-shadow:0 5px 18px #173c3044;backdrop-filter:blur(8px);
+}
+.forest-cover .cover-title{
+ text-shadow:0 3px 4px #183c31aa,0 8px 25px #163b2f88!important;
+}
+.forest-cover .cover-title b{
+ color:#ffe7a7!important;
+ text-shadow:0 2px 0 #9b7445,0 7px 20px #183c3199!important;
+}
+.forest-cover .cover-play{
+ border:1px solid #fff6d9!important;
+ box-shadow:0 0 0 6px #fff5d522,0 9px 24px #183c3166,0 0 25px #fff0b855!important;
+}
+.game-card:has(.forest-cover):hover .forest-cover-scene{transform:scale(1.045);transition:transform .65s cubic-bezier(.2,.8,.2,1),filter .65s}
+@media(prefers-reduced-motion:reduce){.forest-cover-scene{transform:none!important}.game-card:has(.forest-cover):hover .forest-cover-scene{transform:none!important}}
+
+
+/* FOREST MEADOW — final storybook banner refresh */
+.forest-cover{position:relative!important;min-height:285px!important;isolation:isolate;overflow:hidden!important;border:1px solid #d8edbc!important;border-radius:22px!important;background:linear-gradient(180deg,#75bcb0 0%,#9acb98 55%,#397457 100%)!important;box-shadow:inset 0 1px #ffffffaa,inset 0 -34px 55px #1b4c3944,0 20px 48px #102c244d!important}
+.forest-cover:before{content:"";position:absolute;inset:0;z-index:1!important;background:radial-gradient(ellipse at 75% 10%,#fff4c988 0%,transparent 37%),linear-gradient(180deg,#efffdb12 0%,transparent 42%,#173e3155 100%)!important;pointer-events:none}
+.forest-cover:after{content:"";position:absolute;inset:0;z-index:3!important;background:linear-gradient(180deg,transparent 46%,#173a3266 100%),radial-gradient(ellipse at 50% 100%,#fff0bd19,transparent 52%)!important;pointer-events:none}
+.forest-cover-scene{position:absolute!important;inset:0!important;z-index:2!important;display:block!important;overflow:hidden;filter:drop-shadow(0 7px 12px #244b3830);transform:scale(1.005);transform-origin:center bottom;transition:transform .65s cubic-bezier(.2,.8,.2,1),filter .65s}
+.forest-landscape-v2{display:block;width:100%;height:100%;overflow:visible}
+.forest-sun-rays{transform-box:fill-box;transform-origin:78% 22%;animation:forestSunTurn 34s linear infinite}
+.forest-clouds{animation:forestCloudDrift 18s ease-in-out infinite alternate}
+.cover-pines{transform-origin:50% 100%;animation:forestPineSway 6.8s ease-in-out infinite}
+.cover-oak{transform-origin:50% 100%;animation:forestOakSway 7.8s ease-in-out infinite}
+.cover-timka{transform-box:fill-box;transform-origin:center bottom;animation:forestTimkaWave 3s ease-in-out infinite}
+.cover-envelope{transform-box:fill-box;transform-origin:center;animation:forestLetterFloat 4s ease-in-out infinite}
+.cover-acorn{transform-box:fill-box;transform-origin:center;animation:forestAcornRoll 4.6s ease-in-out infinite}
+.cover-flower{transform-box:fill-box;transform-origin:center;animation:forestFlowerDance 3.6s ease-in-out infinite}
+.cover-fireflies{animation:forestFireflyGlow 2.8s ease-in-out infinite}
+.forest-mushrooms{transform-box:fill-box;transform-origin:center bottom;animation:forestMushroomBob 4s ease-in-out infinite}
+.forest-grass{transform-box:fill-box;transform-origin:center bottom;animation:forestGrassWave 5s ease-in-out infinite}
+.forest-cover .cover-orbit{z-index:4!important;top:48%!important;left:50%!important;border-color:#fff6cf99!important;box-shadow:0 0 0 18px #fff4c922,0 0 0 42px #fff4c911,0 0 38px #fff0bd44!important;animation:forestHaloBreathe 7s ease-in-out infinite}
+.forest-cover .cover-label{position:absolute;z-index:6!important;top:17px!important;left:18px!important;right:auto!important;padding:8px 12px!important;border:1px solid #f3ffd27a!important;border-radius:999px!important;background:linear-gradient(100deg,#244f3dd9,#3d7255bb)!important;color:#f9ffe9!important;backdrop-filter:blur(9px);box-shadow:0 6px 18px #173c3044;font-size:8px!important;letter-spacing:1.35px!important}
+.forest-cover .cover-title{position:absolute;z-index:6!important;left:25px!important;bottom:22px!important;color:#fffbea!important;font-size:clamp(30px,4vw,43px)!important;line-height:.93!important;letter-spacing:.025em!important;text-shadow:0 3px 4px #17392eaa,0 8px 24px #163b2f99!important}
+.forest-cover .cover-title b{color:#ffe3a0!important;text-shadow:0 2px 0 #987345,0 7px 20px #183c3199!important}
+.forest-cover .cover-spark{position:absolute;z-index:6!important;color:#fff2ba!important;text-shadow:0 0 16px #fff4bd;animation:forestSparkPulse 2.8s ease-in-out infinite}
+.forest-cover .spark-right{animation-delay:-1.3s}
+.forest-cover .cover-play{position:absolute;z-index:7!important;right:23px!important;bottom:23px!important;display:grid;place-items:center;width:48px;height:48px;border:1px solid #fff6d9!important;border-radius:50%!important;background:linear-gradient(145deg,#fff7dd,#edc77f)!important;color:#496b4c!important;box-shadow:0 5px 20px #163d3566,0 0 0 6px #fff5d51c!important;transition:transform .28s,box-shadow .28s!important}
+.forest-cover:hover .forest-cover-scene{transform:scale(1.045);filter:saturate(1.12) brightness(1.04) drop-shadow(0 9px 15px #244b3833)}
+.forest-cover:hover .cover-play{transform:translateY(-4px) scale(1.09)!important;box-shadow:0 9px 28px #163d3577,0 0 0 9px #fff5d522!important}
+.game-card:has(.forest-cover){overflow:hidden;transition:transform .35s cubic-bezier(.2,.8,.2,1),border-color .35s,box-shadow .35s}
+.game-card:has(.forest-cover):hover{transform:translateY(-6px);border-color:#c8e6a9!important;box-shadow:0 25px 60px #0006,0 0 34px #a6d98a2b!important}
+@keyframes forestSunTurn{to{transform:rotate(360deg)}}
+@keyframes forestCloudDrift{from{transform:translateX(-4px)}to{transform:translateX(8px)}}
+@keyframes forestPineSway{0%,100%{transform:rotate(-.8deg)}50%{transform:rotate(1.1deg)}}
+@keyframes forestOakSway{0%,100%{transform:rotate(.7deg)}50%{transform:rotate(-1.2deg)}}
+@keyframes forestTimkaWave{0%,100%{transform:translateY(0) rotate(-1deg)}50%{transform:translateY(-8px) rotate(1deg)}}
+@keyframes forestLetterFloat{0%,100%{transform:translateY(0) rotate(9deg)}50%{transform:translateY(-9px) rotate(4deg)}}
+@keyframes forestAcornRoll{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-8px) rotate(11deg)}}
+@keyframes forestFlowerDance{50%{transform:rotate(12deg) translateY(-3px)}}
+@keyframes forestFireflyGlow{0%,100%{opacity:.4}50%{opacity:1}}
+@keyframes forestMushroomBob{50%{transform:translateY(-3px)}}
+@keyframes forestGrassWave{0%,100%{transform:skewX(-1deg)}50%{transform:skewX(1.5deg)}}
+@keyframes forestHaloBreathe{0%,100%{transform:translate(-50%,-50%) scale(1)}50%{transform:translate(-50%,-50%) scale(1.07)}}
+@keyframes forestSparkPulse{0%,100%{opacity:.5;transform:scale(.82)}50%{opacity:1;transform:scale(1.18) rotate(18deg)}}
+@media(max-width:600px){.forest-cover{min-height:245px!important}.forest-cover .cover-label{top:13px!important;left:12px!important;font-size:7px!important;letter-spacing:.8px!important;padding:7px 9px!important}.forest-cover .cover-title{left:17px!important;bottom:17px!important;font-size:clamp(28px,8vw,37px)!important}.forest-cover .cover-play{right:16px!important;bottom:16px!important;width:43px;height:43px}}
+@media(prefers-reduced-motion:reduce){.forest-cover *{animation:none!important;transition:none!important}}
+
+/* BLOCK HUNT — upgraded animated launcher card */
+.block-hunt-cover{background:radial-gradient(ellipse at 50% 36%,#286c86 0,#1b315d 43%,#0b1228 100%)!important;transition:transform .4s cubic-bezier(.2,.8,.2,1),box-shadow .35s,border-color .35s!important}
+.block-hunt-cover:before{background:repeating-radial-gradient(ellipse at center,transparent 0 24px,#71f5e51b 25px 26px,transparent 27px 51px),conic-gradient(from 20deg at 50% 50%,transparent,#7fffee0b,transparent,#aa91ff0d,transparent)!important}
+.block-hunt-cover .cover-orbit{border-width:1px!important;box-shadow:0 0 0 18px #68eddf12,0 0 0 42px #9a8cff10,0 0 50px #5ce8e05c!important}
+.block-hunt-cover:hover .cover-orbit{transform:scale(1.13) rotate(18deg)!important;box-shadow:0 0 0 24px #68eddf18,0 0 0 54px #9a8cff12,0 0 65px #5ce8e077!important}
+.hunt-grid{position:relative;gap:6px;padding:14px;border-radius:21px;transform:perspective(550px) rotateX(17deg) rotateZ(-8deg) scale(.96);box-shadow:0 20px 48px #020914bb,0 0 45px #4de4d955,inset 0 1px #ffffff2a;animation:blockHuntFloat 3.4s ease-in-out infinite}
+.hunt-grid i{position:relative;overflow:hidden;animation:huntTileGlow 2.8s ease-in-out infinite}
+.hunt-grid i:nth-child(2n){animation-delay:-.8s}.hunt-grid i:nth-child(3n){animation-delay:-1.6s}
+.hunt-grid i:after{content:"";position:absolute;inset:-80% -30%;background:linear-gradient(110deg,transparent 43%,#ffffffb3 50%,transparent 57%);transform:translateX(-100%);animation:huntTileSweep 4s ease-in-out infinite}
+.hunt-grid i:nth-child(2n):after{animation-delay:-1.7s}
+.hunt-orb{right:18%;top:1%;border-radius:50%;width:40px;height:40px}
+.hunt-drag-tag{position:absolute;right:18%;bottom:1%;padding:7px 10px;border:1px solid #92fff17a;border-radius:99px;background:#091a31d9;color:#cffff7;font-size:8px;font-weight:1000;letter-spacing:1.7px;box-shadow:0 0 20px #59e8db33;animation:huntTagPulse 2.4s ease-in-out infinite}
+.block-hunt-cover .cover-label{box-shadow:0 4px 18px #020b1e77,0 0 18px #67e8dc20}
+.block-hunt-cover .cover-title{letter-spacing:1.8px!important}
+.block-hunt-cover .cover-play{transition:transform .25s,box-shadow .25s!important}
+.block-hunt-cover:hover .cover-play{transform:translateY(-4px) scale(1.1);box-shadow:0 0 0 7px #67e8dc2c,0 10px 28px #061321dd,0 0 25px #5ce8e077!important}
+.game-card:has(.block-hunt-cover){border-color:#5eddd44d;box-shadow:0 13px 34px #0004,0 0 0 1px #7bfff00b;transition:transform .35s,border-color .35s,box-shadow .35s}
+.game-card:has(.block-hunt-cover):hover{transform:translateY(-7px);border-color:#8bfff0;box-shadow:0 26px 65px #0008,0 0 40px #55dacf35}
+.game-card:has(.block-hunt-cover) .game-category{color:#80e9dc}
+.game-card:has(.block-hunt-cover) .game-info h3{color:#f0fffd}
+@keyframes huntTileGlow{0%,100%{filter:brightness(1)}50%{filter:brightness(1.22)}}
+@keyframes huntTileSweep{0%,35%{transform:translateX(-100%)}70%,100%{transform:translateX(100%)}}
+@keyframes huntTagPulse{0%,100%{box-shadow:0 0 12px #59e8db22;transform:translateY(0)}50%{box-shadow:0 0 24px #59e8db55;transform:translateY(-3px)}}
+@media(max-width:600px){.hunt-grid{grid-template-columns:repeat(3,32px);gap:6px;padding:12px}.hunt-grid i{border-radius:7px}.hunt-drag-tag{right:12%;font-size:7px}}
+@media(prefers-reduced-motion:reduce){.hunt-grid,.hunt-grid i,.hunt-grid i:after,.hunt-drag-tag{animation:none!important}}
+
+/* FOREST MEADOW — lively enchanted woodland launcher */
+.forest-cover{background:radial-gradient(ellipse at 52% 20%,#f4d99d 0,#b8d58d 34%,#577f65 100%)!important;transition:filter .4s,box-shadow .4s,border-color .4s}
+.forest-cover:after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(120deg,#d5ffb21b,transparent 42%,#ffe5a02b),radial-gradient(ellipse at 50% 0,#fff3b833,transparent 66%);animation:forestMeadowGlow 7s ease-in-out infinite alternate}
+.forest-cover .forest-sun-rays{transform-box:fill-box;transform-origin:500px 77px;animation:forestRayTurn 34s linear infinite}
+.forest-cover .forest-clouds{animation:forestCloudDrift 21s ease-in-out infinite alternate}
+.forest-cover .forest-nebula{animation:forestRibbonDrift 9s ease-in-out infinite alternate}
+.forest-cover .forest-planet-rings{animation:forestOrbitSlow 25s linear infinite}
+.forest-cover .forest-starfield circle{animation:forestFireflyPulse 2.8s ease-in-out infinite alternate}
+.forest-cover .forest-starfield circle:nth-child(2n){animation-delay:-1.1s}
+.forest-cover .cover-timka{transform-box:fill-box;transform-origin:center bottom;animation:timkaHop 3.6s ease-in-out infinite}
+.forest-cover .cover-envelope{transform-box:fill-box;transform-origin:center;animation:letterDrift 3.1s ease-in-out infinite}
+.forest-cover .cover-acorn{transform-box:fill-box;transform-origin:center;animation:acornTumble 4.2s ease-in-out infinite}
+.forest-cover .forest-flower,.forest-cover .cover-flower{transform-box:fill-box;transform-origin:center;animation:flowerNod 3.2s ease-in-out infinite}
+.forest-cover .cover-fireflies circle{animation:forestFireflyPulse 1.8s ease-in-out infinite alternate}
+.forest-cover-scene{transition:transform .7s cubic-bezier(.2,.8,.2,1),filter .7s}
+.game-card:has(.forest-cover):hover .forest-cover-scene{transform:scale(1.055) translateY(-2px);filter:drop-shadow(0 10px 18px #ffe7a244) saturate(1.15)}
+.forest-letter-stamp{position:absolute;z-index:8;right:13%;top:23%;padding:7px 10px;border:1px solid #fff1c9cc;border-radius:999px;background:linear-gradient(100deg,#365b43e8,#648452e8);color:#fff4c9;font-size:8px;font-weight:1000;letter-spacing:1.2px;box-shadow:0 6px 18px #1d3a2b77,0 0 18px #fff2b844;animation:forestStampFloat 3.2s ease-in-out infinite}
+.forest-cover .cover-label{background:linear-gradient(100deg,#284e3fe8,#527a54dc)!important;border-color:#d9efb799!important}
+.forest-cover .cover-title{color:#f9ffe5!important;text-shadow:0 4px 0 #234b3daa,0 8px 20px #173a2b99!important}
+.game-card:has(.forest-cover):hover{border-color:#c6e99c;box-shadow:0 24px 58px #142c1e66,0 0 28px #a8d88b33}
+@keyframes forestMeadowGlow{0%{opacity:.42;transform:translateX(-2%)}100%{opacity:1;transform:translateX(2%)}}
+@keyframes forestRayTurn{to{transform:rotate(360deg)}}
+@keyframes forestCloudDrift{from{transform:translateX(-8px)}to{transform:translateX(10px)}}
+@keyframes forestRibbonDrift{from{transform:translateX(-9px);opacity:.08}to{transform:translateX(12px);opacity:.2}}
+@keyframes forestFireflyPulse{0%{opacity:.3;filter:drop-shadow(0 0 0 #fff2b8)}100%{opacity:1;filter:drop-shadow(0 0 8px #fff2b8)}}
+@keyframes timkaHop{0%,82%,100%{transform:translateY(0) rotate(0)}88%{transform:translateY(-8px) rotate(-3deg)}94%{transform:translateY(0) rotate(2deg)}}
+@keyframes letterDrift{0%,100%{transform:translateY(0) rotate(9deg)}50%{transform:translateY(-9px) rotate(1deg)}}
+@keyframes acornTumble{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-7px) rotate(18deg)}}
+@keyframes flowerNod{50%{transform:rotate(14deg) scale(1.06)}}
+@keyframes forestStampFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+/* FOREST MEADOW — unified neon launch artwork */
+.forest-cover{
+ background:radial-gradient(ellipse at 50% 30%,#1d5964 0,#18304d 48%,#10172d 100%)!important;
+ border:1px solid #72f5e2aa!important;
+ box-shadow:inset 0 1px #e4fffa33,0 18px 48px #0008,0 0 30px #4cebd52b!important;
+}
+.forest-cover:before{
+ background:
+  radial-gradient(circle at 18% 18%,#b9fff3 0 1px,transparent 2px),
+  radial-gradient(circle at 82% 24%,#c7b8ff 0 2px,transparent 3px),
+  linear-gradient(135deg,#5ce8e01c,transparent 48%,#a78bfa22)!important;
+}
+.forest-cover:after{
+ background:linear-gradient(180deg,#327e8877,#182b4cdd)!important;
+ box-shadow:0 -10px 35px #65f3e644!important;
+}
+.forest-cover .cover-orbit{
+ border-color:#8dfff0aa!important;
+ box-shadow:0 0 0 20px #6fffee12,0 0 0 42px #b29aff10,0 0 35px #69f5e966!important;
+ animation:forestNeonOrbit 24s linear infinite!important;
+}
+@keyframes forestNeonOrbit{to{transform:rotate(360deg)}}
+.forest-cover-art{
+ filter:saturate(1.35) contrast(1.08) drop-shadow(0 0 18px #6bf5df55);
+}
+.forest-cover .forest-landscape-v2{filter:saturate(1.25) contrast(1.08)}
+.forest-cover .cover-label{
+ color:#bafff2!important;background:#0a203bc9!important;
+ border:1px solid #7df7e677;border-radius:99px;padding:7px 11px;
+ box-shadow:0 0 18px #5ce8e022;backdrop-filter:blur(8px);
+}
+.forest-cover .cover-title{
+ color:#effffb!important;text-shadow:0 0 18px #4fe8d988,0 4px 18px #071326!important;
+}
+.forest-cover .cover-title b{
+ color:#8df8e7!important;text-shadow:0 0 18px #62f4e9aa!important;
+}
+.forest-cover .cover-play{
+ background:linear-gradient(145deg,#c9fff4,#69e8dc)!important;
+ color:#07313b!important;box-shadow:0 0 0 5px #75f5e522,0 0 25px #5ce8e088!important;
+}
+.game-card:has(.forest-cover):hover{
+ border-color:#80fff0!important;box-shadow:0 22px 55px #0006,0 0 32px #52e8d744!important;
+}
+/* FULL RE-ART: FOREST MEADOW — enchanted neon woodland */
+.forest-cover{min-height:290px!important;isolation:isolate;overflow:hidden!important;background:radial-gradient(ellipse at 50% 45%,#263e83 0,#171d48 48%,#080f27 100%)!important;border:1px solid #75f6e9aa!important;box-shadow:inset 0 1px #ffffff28,0 20px 55px #020716aa,0 0 34px #5eece62c!important}
+.forest-cover:before{z-index:1!important;background:radial-gradient(ellipse at 50% 75%,#42f3d833,transparent 42%),radial-gradient(circle at 15% 24%,#c3fff9 0 1px,transparent 2px),radial-gradient(circle at 83% 18%,#c3fff9 0 2px,transparent 3px),linear-gradient(145deg,#0a153a22,#6e6dff20)!important}
+.forest-cover:after{z-index:5!important;background:linear-gradient(180deg,transparent 38%,#080d25dd 100%),linear-gradient(90deg,#0a102733,transparent 40%,#0a102733)!important}
+.forest-neon-stage{position:absolute!important;inset:0!important;z-index:2!important;overflow:hidden;isolation:isolate}
+.forest-neon-moon{position:absolute;right:15%;top:8%;width:88px;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 35% 32%,#fff 0 4%,#c9fff7 20%,#70f2e6 55%,#5d8bff 78%,transparent 80%);box-shadow:0 0 20px #a9fff4,0 0 55px #58e9efaa,0 0 110px #6a8dff66;animation:forestMoonPulse 4s ease-in-out infinite}
+@keyframes forestMoonPulse{50%{transform:scale(1.07);filter:brightness(1.2)}}
+.forest-neon-portal{position:absolute;left:50%;top:42%;width:155px;height:190px;transform:translate(-50%,-50%);border:3px solid #79fff0;border-radius:50% 50% 43% 43%;box-shadow:0 0 0 8px #7bfff01a,0 0 24px #54ffe9,0 0 58px #5c9affaa,inset 0 0 30px #70fff055;animation:forestPortalPulse 3.4s ease-in-out infinite}
+.forest-neon-portal span{position:absolute;inset:10px;border:1px solid #c6aaff;border-radius:inherit;box-shadow:0 0 20px #a78bfa;transform:scaleX(.86)}
+@keyframes forestPortalPulse{50%{filter:hue-rotate(22deg);box-shadow:0 0 0 14px #7bfff018,0 0 38px #54ffe9,inset 0 0 42px #70fff077}}
+.forest-neon-ridge{position:absolute;left:-8%;width:116%;border-radius:50% 50% 0 0}.ridge-back{bottom:20%;height:42%;background:linear-gradient(180deg,#263c83,#14295d);box-shadow:0 -8px 30px #628aff55}.ridge-front{bottom:10%;height:33%;background:linear-gradient(180deg,#164c68,#082d49);box-shadow:0 -8px 28px #48e9df44}
+.forest-neon-path{position:absolute;z-index:2;left:39%;bottom:-15%;width:25%;height:53%;background:linear-gradient(180deg,#8bfff0aa,#3f87d8 60%,#a78bfa);clip-path:polygon(42% 0,58% 0,100% 100%,0 100%);filter:drop-shadow(0 0 16px #71fff0);opacity:.7}
+.forest-neon-tree{position:absolute;z-index:3;bottom:12%;width:95px;height:170px;filter:drop-shadow(0 0 13px #45f4d9)}
+.forest-neon-tree:before,.forest-neon-tree:after,.forest-neon-tree i{content:"";position:absolute;left:50%;transform:translateX(-50%);width:0;height:0;border-left:42px solid transparent;border-right:42px solid transparent;border-bottom:75px solid #0c5364;filter:drop-shadow(0 0 8px #3cffe2)}
+.forest-neon-tree:before{top:0}.forest-neon-tree i:nth-child(1){top:34px;border-left-width:48px;border-right-width:48px;border-bottom-color:#116b76}.forest-neon-tree i:nth-child(2){top:68px;border-left-width:55px;border-right-width:55px;border-bottom-color:#0c455f}.forest-neon-tree i:nth-child(3){top:100px;border-left-width:62px;border-right-width:62px;border-bottom-color:#092d4c}.forest-neon-tree:after{top:138px;width:9px;height:33px;border:0;background:#b27bff;box-shadow:0 0 14px #a78bfa}
+.tree-left{left:2%;transform:scale(.92)}.tree-right{right:1%;transform:scale(1.08)}
+.forest-neon-mascot{position:absolute;z-index:4;left:49%;bottom:21%;font-size:70px;transform:translateX(-50%);filter:drop-shadow(0 0 13px #9dfff1);animation:forestMascotHop 2.7s ease-in-out infinite}.forest-neon-mascot b{font-weight:400;display:block}
+@keyframes forestMascotHop{50%{translate:0 -9px;rotate:3deg}}
+.forest-neon-letter{position:absolute;z-index:4;right:29%;top:38px;width:38px;height:31px;display:grid;place-items:center;border:1px solid #d2fff4;border-radius:7px;background:#1c4169;color:#d7fff7;font-size:21px;box-shadow:0 0 18px #7bfff0;transform:rotate(12deg);animation:forestLetterGlow 2.8s ease-in-out infinite}
+@keyframes forestLetterGlow{50%{translate:0 -9px;rotate:-5deg;filter:brightness(1.4)}}
+.forest-neon-stars i{position:absolute;z-index:2;color:#c5fff5;text-shadow:0 0 12px #6ffff0;animation:forestStarTwinkle 2.2s ease-in-out infinite}
+.forest-neon-stars i:nth-child(1){left:17%;top:19%}.forest-neon-stars i:nth-child(2){left:42%;top:13%;animation-delay:-.6s}.forest-neon-stars i:nth-child(3){right:33%;top:29%;animation-delay:-1.2s}.forest-neon-stars i:nth-child(4){right:10%;top:53%}.forest-neon-stars i:nth-child(5){left:29%;top:52%;animation-delay:-.9s}
+@keyframes forestStarTwinkle{50%{opacity:.25;scale:.55;rotate:45deg}}
+.forest-neon-fireflies i{position:absolute;z-index:4;width:5px;height:5px;border-radius:50%;background:#aafff0;box-shadow:0 0 12px 4px #5ffff0;animation:fireflyFloat 4s ease-in-out infinite}
+.forest-neon-fireflies i:nth-child(1){left:20%;bottom:29%}.forest-neon-fireflies i:nth-child(2){left:34%;bottom:44%;animation-delay:-1s}.forest-neon-fireflies i:nth-child(3){right:26%;bottom:30%;animation-delay:-2s}.forest-neon-fireflies i:nth-child(4){right:18%;bottom:48%;animation-delay:-3s}.forest-neon-fireflies i:nth-child(5){left:48%;bottom:36%;animation-delay:-1.6s}
+@keyframes fireflyFloat{50%{translate:8px -15px;opacity:.35}}
+.forest-neon-platform{position:absolute;z-index:3;bottom:8%;left:15%;right:15%;height:3px;background:#70fff0;box-shadow:0 0 18px #5afff0,0 0 48px #6b8dff}
+.forest-cover .cover-orbit{z-index:4!important;top:45%!important;border-color:#b5fff3aa!important;box-shadow:0 0 0 18px #5ce8e01b,0 0 0 40px #a78bfa16,0 0 30px #6afff0aa!important;animation:forestCoverOrbit 18s linear infinite!important}
+@keyframes forestCoverOrbit{to{transform:rotate(360deg)}}
+.forest-cover .cover-label{z-index:7!important;background:#0b1d38dd!important;border:1px solid #78f7e8aa!important;color:#cafff5!important;box-shadow:0 0 18px #5ce8e044!important}
+.forest-cover .cover-title{z-index:7!important;color:#effffb!important;text-shadow:0 0 12px #49e8dc,0 5px 20px #050b1c!important}.forest-cover .cover-title b{color:#82fff0!important}
+.forest-cover .cover-play{z-index:8!important;background:linear-gradient(145deg,#d7fff8,#61e8dc)!important;color:#092b3b!important;box-shadow:0 0 0 5px #75f5e522,0 0 28px #5ce8e0!important}
+.game-card:has(.forest-cover):hover{border-color:#8dfff2!important;box-shadow:0 22px 55px #0008,0 0 38px #52e8d777!important}
+
+/* NEON SHARDS cover */
+.shard-cover{isolation:isolate;overflow:hidden;background:radial-gradient(ellipse at 50% 42%,#6933b7 0,#21194d 52%,#10152f 100%)!important}.shard-cover:before{content:"";position:absolute;inset:-25%;z-index:0;background:repeating-conic-gradient(from 12deg at 50% 50%,#8df8ff12 0 7deg,transparent 7deg 17deg);animation:shard-spin 28s linear infinite}@keyframes shard-spin{to{transform:rotate(360deg)}}.shard-cover .cover-orbit{z-index:1;border-color:#8af5ff88!important;box-shadow:0 0 0 18px #7b7aff15,0 0 0 38px #7b7aff0c,0 0 35px #7af5ff35}.shard-art{position:absolute;z-index:2;inset:16% 0 24%;display:flex;align-items:center;justify-content:center;gap:9px;transform:rotate(-9deg)}.shard-art i{display:grid;place-items:center;width:clamp(30px,5vw,54px);aspect-ratio:1;border:1px solid #c9ffffaa;border-radius:12px 20px 12px 20px;background:linear-gradient(145deg,#b9ffff,#39c9ed 45%,#5d4cdb);color:#f3ffff;font-size:clamp(19px,3vw,31px);font-style:normal;text-shadow:0 2px 12px #071c6b;box-shadow:0 8px 24px #060a36aa,0 0 20px #55eaff66;animation:shard-float 2.8s ease-in-out infinite}.shard-art i:nth-child(2){background:linear-gradient(145deg,#ffe6a1,#ff9b58 55%,#d94b91);animation-delay:.3s}.shard-art i:nth-child(3){background:linear-gradient(145deg,#f4c5ff,#b35bff 55%,#4a51d9);animation-delay:.6s}.shard-art i:nth-child(4){background:linear-gradient(145deg,#c6ffe4,#48dcae 55%,#168baf);animation-delay:.9s}.shard-art i:nth-child(5){background:linear-gradient(145deg,#c5d5ff,#618bff 55%,#3638a6);animation-delay:1.2s}@keyframes shard-float{50%{transform:translateY(-10px) rotate(9deg)}}.shard-cover .cover-title{z-index:3;color:#f4f4ff;text-shadow:0 3px 18px #080a32}.shard-cover .cover-title b{color:#9ef8ff}.shard-cover .cover-label,.shard-cover .cover-spark{z-index:3;color:#b9faff}.shard-cover .cover-play{z-index:4;background:linear-gradient(145deg,#c8ffff,#65caff);color:#111b4c;box-shadow:0 0 22px #55eaff88}.game-card:has(.shard-cover):hover{border-color:#79edff99;box-shadow:0 22px 55px #0005,0 0 28px #6d59ff2a}.footer-links{display:flex;flex-wrap:wrap;gap:16px}.footer-links a{color:#a9d9dd;text-decoration:none;font-size:12px}.footer-links a:hover{color:#fff}@media(max-width:600px){.footer-links{gap:10px;justify-content:center}}@media(prefers-reduced-motion:reduce){.shard-cover:before,.shard-art i{animation:none!important}}
+
+/* PREMIUM MINI-GAME COVERS — layered mesh, depth and motion */
+.pro-golf-cover,.pro-pong-cover{isolation:isolate;overflow:hidden!important}
+.pro-golf-cover{background:radial-gradient(ellipse at 50% 40%,#3dba9c 0,#176d70 40%,#102b48 100%)!important}
+.pro-golf-cover:before,.pro-pong-cover:before{content:"";position:absolute;inset:-45%;z-index:0;pointer-events:none;opacity:.7;background:repeating-linear-gradient(115deg,transparent 0 24px,#ffffff0a 25px,#ffffff0a 26px,transparent 27px 52px),repeating-linear-gradient(25deg,transparent 0 34px,#8ff7ff0b 35px,#8ff7ff0b 36px,transparent 37px 70px);animation:premiumMeshDrift 24s linear infinite}
+.pro-golf-cover:after,.pro-pong-cover:after{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;background:radial-gradient(circle at 50% 45%,transparent 0 25%,#07142688 85%),linear-gradient(130deg,#ffffff13,transparent 42%,#9effed18)}
+@keyframes premiumMeshDrift{to{transform:rotate(360deg) scale(1.08)}}
+.golf-mesh,.pong-mesh{position:absolute;inset:0;z-index:1;pointer-events:none;background-image:radial-gradient(#d7fff655 .8px,transparent .8px);background-size:17px 17px;mask-image:linear-gradient(transparent,#000 22%,#000 80%,transparent);opacity:.28}
+.golf-orbit,.pong-orbit{position:absolute;z-index:1;width:245px;height:150px;left:50%;top:43%;translate:-50% -50%;border:1px solid #c1fff477;border-radius:50%;transform:rotate(-18deg);box-shadow:0 0 0 18px #9dffef0a,0 0 0 38px #9dffef08,0 0 36px #71ffe933;animation:premiumOrbit 7s ease-in-out infinite}
+@keyframes premiumOrbit{50%{transform:rotate(12deg) scale(1.1);opacity:.65}}
+.golf-scene,.pong-scene{position:absolute;z-index:2;inset:8% 0 23%;display:grid;place-items:center}
+.golf-sun{position:absolute;width:135px;height:135px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#eaffd7,#9df4c8 48%,#55c4a8 72%,#ffffff00 73%);filter:drop-shadow(0 0 28px #a5ffe9aa);animation:golfSunPulse 4s ease-in-out infinite}
+@keyframes golfSunPulse{50%{transform:scale(1.08);filter:drop-shadow(0 0 38px #a5ffe9cc)}}
+.golf-course{position:absolute;width:230px;height:105px;top:35%;border:2px solid #caffedaa;border-radius:50%;transform:rotate(-12deg);background:linear-gradient(160deg,#54d7a2,#176e79);box-shadow:0 16px 30px #041e2a99,inset 0 3px 14px #d5fff455;animation:golfCourseFloat 4.5s ease-in-out infinite}
+@keyframes golfCourseFloat{50%{translate:0 -7px;rotate:3deg}}
+.golf-hole{position:absolute;right:26px;top:42px;width:25px;height:11px;border-radius:50%;background:#082c3a;box-shadow:0 0 0 4px #d6ffe933}
+.golf-ball{position:absolute;left:37px;top:27px;width:19px;height:19px;border-radius:50%;background:radial-gradient(circle at 32% 28%,#fff,#d5faff 48%,#62c4dd);box-shadow:0 0 18px #b5ffff;animation:golfBallRoll 3.8s ease-in-out infinite}
+@keyframes golfBallRoll{0%,100%{translate:0 0}50%{translate:105px -24px}}
+.golf-flag{position:absolute;right:36px;top:13px;color:#ffe49a;font-size:28px;text-shadow:0 0 12px #ffd27b;animation:flagWave 1.8s ease-in-out infinite}
+@keyframes flagWave{50%{transform:rotate(9deg)}}
+.golf-spark{position:absolute;color:#d9fff3;text-shadow:0 0 14px #b6fff1;animation:premiumSpark 2.4s ease-in-out infinite}.gs-one{top:12%;left:23%}.gs-two{top:27%;right:22%;animation-delay:.7s}.gs-three{bottom:0;left:31%;animation-delay:1.2s}
+@keyframes premiumSpark{50%{opacity:.35;transform:scale(.6) rotate(45deg)}}
+.pro-golf-cover .cover-title,.pro-pong-cover .cover-title{z-index:3;color:#f1fffb;text-shadow:0 4px 20px #061b2b;letter-spacing:1.2px}.pro-golf-cover .cover-title b{color:#a7ffe0}.pro-golf-cover .cover-label,.pro-pong-cover .cover-label{z-index:3;color:#c9fff0}.pro-golf-cover .cover-play{z-index:4;background:linear-gradient(145deg,#d9fff0,#70e4bd);color:#073a3c;box-shadow:0 0 25px #70e4bd88}
+.pro-pong-cover{background:radial-gradient(ellipse at 50% 42%,#5a3ab2 0,#25205f 45%,#10152f 100%)!important}
+.pro-pong-cover .pong-orbit{border-color:#d6c5ff88;box-shadow:0 0 0 18px #b9a2ff10,0 0 0 38px #b9a2ff08,0 0 36px #a78bfa55}
+.pong-scene{perspective:600px}
+.pong-line{position:absolute;width:2px;height:100%;border-left:2px dashed #d9d2ff55;left:50%;top:0}
+.pong-paddle{position:absolute;width:10px;height:70px;border-radius:8px;top:35%;background:linear-gradient(#fff,#8ff7ff);box-shadow:0 0 12px #70f4ff,0 0 26px #70f4ff88;animation:paddleBob 2.2s ease-in-out infinite}
+.pp-left{left:23%}.pp-right{right:23%;background:linear-gradient(#fff,#d4a7ff);box-shadow:0 0 12px #c5a1ff,0 0 26px #c5a1ff88;animation-delay:.5s}
+@keyframes paddleBob{50%{translate:0 20px}}
+.pong-ball{position:absolute;left:50%;top:43%;width:14px;height:14px;border-radius:50%;background:#fff;box-shadow:0 0 12px #fff,0 0 24px #a78bfa,0 0 40px #8ff7ff;animation:pongFlight 2.4s cubic-bezier(.45,.05,.55,.95) infinite}
+@keyframes pongFlight{0%{translate:-76px 45px}50%{translate:76px -28px}100%{translate:-76px 45px}}
+.pong-score{position:absolute;top:7%;font-size:19px;letter-spacing:7px;color:#e8e1ff;text-shadow:0 0 14px #a78bfa}
+.pong-glint{position:absolute;right:27%;bottom:3%;color:#e2d7ff;font-size:24px;text-shadow:0 0 18px #bda7ff;animation:premiumSpark 2s infinite}
+.pro-pong-cover .cover-title b{color:#c7b5ff}.pro-pong-cover .cover-play{z-index:4;background:linear-gradient(145deg,#eee4ff,#a88bff);color:#201344;box-shadow:0 0 25px #a78bff99}
+.game-card:has(.pro-golf-cover):hover{border-color:#75f0c7aa;box-shadow:0 22px 55px #0007,0 0 30px #4ce2b72a}
+.game-card:has(.pro-pong-cover):hover{border-color:#bca2ffbb;box-shadow:0 22px 55px #0007,0 0 30px #a78bff35}
+@media(prefers-reduced-motion:reduce){.pro-golf-cover:before,.pro-pong-cover:before,.golf-orbit,.pong-orbit,.golf-sun,.golf-course,.golf-ball,.golf-flag,.golf-spark,.pong-paddle,.pong-ball,.pong-glint{animation:none!important}}
+</style><style id="arcade-card-repair">
+.game-grid{grid-template-columns:repeat(2,minmax(0,1fr));align-items:stretch;gap:22px}
+.game-card{display:flex;flex-direction:column;min-width:0}
+.game-card .game-info{display:flex;flex:1;flex-direction:column;min-width:0}
+.game-card .game-info-bottom{margin-top:auto}
+.game-cover.pro-golf-cover,.game-cover.pro-pong-cover{height:clamp(220px,25vw,270px);min-height:220px;isolation:isolate;overflow:hidden;border-radius:20px 20px 0 0}
+.pro-golf-cover{background:radial-gradient(ellipse at 50% 43%,#45c7a2 0,#176d70 42%,#0b2440 100%)!important}
+.pro-pong-cover{background:radial-gradient(ellipse at 50% 43%,#6041b8 0,#29205f 48%,#10152f 100%)!important}
+.pro-golf-cover:before,.pro-pong-cover:before{content:"";position:absolute;inset:-40%;z-index:0;pointer-events:none;background:repeating-linear-gradient(115deg,transparent 0 24px,#ffffff0d 25px,#ffffff0d 26px,transparent 27px 52px),repeating-linear-gradient(25deg,transparent 0 32px,#b6faff0b 33px,#b6faff0b 34px,transparent 35px 68px);animation:arcadeMesh 28s linear infinite}
+.pro-golf-cover:after,.pro-pong-cover:after{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;background:radial-gradient(circle at 50% 43%,transparent 0 26%,#07142688 85%),linear-gradient(130deg,#ffffff14,transparent 42%,#9effed18)}
+@keyframes arcadeMesh{to{transform:rotate(360deg)}}
+.pro-golf-cover .cover-label,.pro-pong-cover .cover-label{z-index:4;color:#e4fff8;left:20px;right:20px;top:17px;font-size:8px;letter-spacing:1.7px}
+.golf-scene,.pong-scene{position:absolute;z-index:2;inset:12% 0 24%;display:grid;place-items:center;pointer-events:none}
+.golf-sun{position:absolute;width:clamp(90px,12vw,130px);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 35% 30%,#f0ffd9,#9df4c8 48%,#55c4a8 72%,transparent 73%);filter:drop-shadow(0 0 25px #a5ffe9aa);animation:golfSunPulse 4s ease-in-out infinite}
+.golf-course{position:absolute;width:min(64%,250px);height:94px;border:2px solid #caffedaa;border-radius:50%;transform:rotate(-12deg);background:linear-gradient(160deg,#54d7a2,#176e79);box-shadow:0 16px 30px #041e2a99,inset 0 3px 14px #d5fff455;animation:golfCourseFloat 4.5s ease-in-out infinite}
+.golf-hole{position:absolute;right:10%;top:42%;width:24px;height:11px;border-radius:50%;background:#082c3a;box-shadow:0 0 0 4px #d6ffe933}
+.golf-ball{position:absolute;left:16%;top:25%;width:18px;height:18px;border-radius:50%;background:radial-gradient(circle at 32% 28%,#fff,#d5faff 48%,#62c4dd);box-shadow:0 0 18px #b5ffff;animation:golfBallRoll 3.8s ease-in-out infinite}
+.golf-flag{position:absolute;right:12%;top:0;color:#ffe49a;font-size:26px;text-shadow:0 0 12px #ffd27b;animation:flagWave 1.8s ease-in-out infinite}
+@keyframes golfSunPulse{50%{transform:scale(1.07);filter:drop-shadow(0 0 36px #a5ffe9cc)}}
+@keyframes golfCourseFloat{50%{translate:0 -7px;rotate:3deg}}
+@keyframes golfBallRoll{0%,100%{translate:0 0}50%{translate:105px -22px}}
+@keyframes flagWave{50%{transform:rotate(9deg)}}
+.golf-spark{position:absolute;color:#e4fff8;text-shadow:0 0 14px #b6fff1;animation:arcadeSpark 2.4s ease-in-out infinite}.gs-one{top:12%;left:23%}.gs-two{top:25%;right:22%;animation-delay:.7s}
+@keyframes arcadeSpark{50%{opacity:.35;transform:scale(.6) rotate(45deg)}}
+.pong-line{position:absolute;height:100%;border-left:2px dashed #ded4ff66;left:50%;top:0}
+.pong-paddle{position:absolute;width:10px;height:68px;border-radius:8px;top:35%;background:linear-gradient(#fff,#8ff7ff);box-shadow:0 0 12px #70f4ff,0 0 26px #70f4ff88;animation:paddleBob 2.2s ease-in-out infinite}
+.pp-left{left:23%}.pp-right{right:23%;background:linear-gradient(#fff,#d4a7ff);box-shadow:0 0 12px #c5a1ff,0 0 26px #c5a1ff88;animation-delay:.5s}
+@keyframes paddleBob{50%{translate:0 20px}}
+.pong-ball{position:absolute;left:50%;top:43%;width:14px;height:14px;border-radius:50%;background:#fff;box-shadow:0 0 12px #fff,0 0 24px #a78bfa,0 0 40px #8ff7ff;animation:pongFlight 2.4s ease-in-out infinite}
+@keyframes pongFlight{0%{translate:-76px 45px}50%{translate:76px -28px}100%{translate:-76px 45px}}
+.pong-score{position:absolute;top:7%;font-size:18px;letter-spacing:7px;color:#e8e1ff;text-shadow:0 0 14px #a78bfa}
+.pong-glint{position:absolute;right:27%;bottom:3%;color:#e2d7ff;font-size:22px;text-shadow:0 0 18px #bda7ff;animation:arcadeSpark 2s infinite}
+.pro-golf-cover .cover-title,.pro-pong-cover .cover-title{z-index:5;left:20px;bottom:18px;width:calc(100% - 82px);font-size:clamp(19px,2.4vw,25px);line-height:.95;color:#f1fffb;text-shadow:0 4px 20px #061b2b}
+.pro-golf-cover .cover-title b{font-size:clamp(29px,3.8vw,39px);color:#a7ffe0}
+.pro-pong-cover .cover-title b{font-size:clamp(29px,3.8vw,39px);color:#c7b5ff}
+.pro-golf-cover .cover-play,.pro-pong-cover .cover-play{z-index:6;right:18px;bottom:18px;width:42px;height:42px}
+.pro-golf-cover .cover-play{background:linear-gradient(145deg,#d9fff0,#70e4bd);color:#073a3c;box-shadow:0 0 25px #70e4bd88}
+.pro-pong-cover .cover-play{background:linear-gradient(145deg,#eee4ff,#a88bff);color:#201344;box-shadow:0 0 25px #a78bff99}
+.game-card:has(.pro-golf-cover):hover{border-color:#75f0c7aa;box-shadow:0 22px 55px #0007,0 0 30px #4ce2b72a}
+.game-card:has(.pro-pong-cover):hover{border-color:#bca2ffbb;box-shadow:0 22px 55px #0007,0 0 30px #a78bff35}
+@media(max-width:650px){.game-grid{grid-template-columns:minmax(0,1fr);gap:16px}.game-cover.pro-golf-cover,.game-cover.pro-pong-cover{height:230px;min-height:230px}.pro-golf-cover .cover-title,.pro-pong-cover .cover-title{font-size:22px}.pro-golf-cover .cover-title b,.pro-pong-cover .cover-title b{font-size:34px}}
+@media(prefers-reduced-motion:reduce){.pro-golf-cover:before,.pro-pong-cover:before,.golf-sun,.golf-course,.golf-ball,.golf-flag,.golf-spark,.pong-paddle,.pong-ball,.pong-glint{animation:none!important}}
+</style></head>
+<body>
+<div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
+<div class="winter-snow snow-a" aria-hidden="true"></div><div class="winter-snow snow-b" aria-hidden="true"></div><div class="winter-snow snow-c" aria-hidden="true"></div>
+<header class="site-header">
+<a class="brand" href="#" aria-label="N1kmeL's Hub — главная"><span class="brand-mark"><img src="assets/logo-mark.svg" alt=""></span><span class="brand-name">N1kmeL's Hub</span></a>
+<nav class="main-nav" aria-label="Главная навигация"><a class="nav-link active" href="#home">Главная</a><a class="nav-link" href="#games">Игры</a><a class="nav-link" href="minecraft.html">Minecraft</a><a class="nav-link" href="ratings.html">Рейтинг</a><a class="nav-link" href="#updates">Обновления</a><a class="nav-link" href="#about">О хабе</a></nav>
+<a class="header-cta" href="#games">Выбрать игру <span>↗</span></a><button class="account-open" id="accountOpen" type="button"><span id="accountOpenLabel">Аккаунт</span></button><button class="mobile-menu" type="button" aria-label="Открыть меню" aria-expanded="false" aria-controls="hubDrawer"><span></span><span></span></button>
+</header>
+<main>
+<section class="hero page-wrap" id="home">
+<div class="hero-copy"><div class="eyebrow"><i></i> ТВОЯ ИГРОВАЯ ВСЕЛЕННАЯ</div><div class="winter-tag"><span>✦</span> ЗИМНИЙ ВЫПУСК <span>✦</span></div><h1>Больше игр.<br><span>Больше впечатлений.</span></h1>
+<p class="hero-description">Все твои любимые игровые приключения — в одном месте. Выбирай игру и отправляйся навстречу новым рекордам.</p>
+<div class="hero-actions"><a class="button button-primary" href="#games">Смотреть игры <span>↗</span></a></div>
+<div class="hero-meta"><span class="meta-dot"></span><strong>13</strong> игр в каталоге <span class="meta-divider"></span><span>НОВЫЕ ИГРЫ БУДУТ ПОЯВЛЯТЬСЯ</span></div></div>
+<div class="hero-art" aria-label="Иллюстрация игрового приключения"><div class="orbit orbit-a"></div><div class="orbit orbit-b"></div><div class="hero-glow"></div>
+<div class="float-chip chip-top winter-chip"><span>❄</span> WINTER GAME NIGHT</div><div class="hero-game-art"><div class="art-spark spark-one">✦</div><div class="art-spark spark-two">✧</div><div class="art-ring"></div>
+<div class="popular-board" aria-label="Топ игр по посещениям на этом устройстве">
+ <div class="popular-head"><span class="popular-live"></span><div><small>ИГРОВОЙ РЕЙТИНГ</small><strong>ТОП ИГР</strong></div><span class="popular-cup">🏆</span></div>
+ <p class="popular-subtitle">Чаще всего запускают</p>
+ <ol id="popularGames" class="popular-list">
+  <li><span class="popular-place">01</span><span class="popular-game-icon">📚</span><span class="popular-game-name">Литературный знаток</span><b>0</b></li>
+  <li><span class="popular-place">02</span><span class="popular-game-icon">🚀</span><span class="popular-game-name">Космический выживальщик</span><b>0</b></li>
+  <li><span class="popular-place">03</span><span class="popular-game-icon">🌯</span><span class="popular-game-name">Shawarma Master</span><b>0</b></li>
+ </ol>
+ <div class="popular-foot">ПОПУЛЯРНОСТЬ НА ЭТОМ УСТРОЙСТВЕ</div>
+</div></div>
+<div class="float-chip chip-bottom"><span class="live-pulse"></span> GAME HUB ONLINE</div><div class="hero-star star-a">✳</div><div class="hero-star star-b">✦</div></div><div class="hero-scroll"><span></span> ЛИСТАЙ ВНИЗ</div>
+</section>
+<section class="games-section page-wrap" id="games"><div class="section-topline"><span>КАТАЛОГ</span><span class="section-line"></span><span>13 ИГР</span></div>
+<div class="section-heading"><div><div class="eyebrow"><i></i> ВЫБИРАЙ СВОЁ ПРИКЛЮЧЕНИЕ</div><h2>Игровая <span>библиотека</span></h2></div><p>Выбирай аркаду, литературную викторину или отправляйся в космическое приключение.</p></div>
+<div class="game-browser" aria-label="Быстрый выбор игры">
+ <div class="browser-top"><label for="gameSearch">Найти игру</label><output id="gameSliderValue" for="gameRange">1 / 13 · первая игра</output></div>
+ <div class="browser-tools"><input id="gameSearch" type="search" placeholder="Название игры..." autocomplete="off"><select id="gameGenre" aria-label="Фильтр по жанру"><option value="all">Все жанры</option><option value="АРКАДА">Аркады</option><option value="ГОЛОВОЛОМКА">Головоломки</option><option value="ОБУЧЕНИЕ">Обучение</option><option value="СПОРТ">Спорт</option><option value="ТВОРЧЕСТВО">Творчество</option></select></div>
+ <div class="browser-slider-row"><button type="button" id="gamePrev" aria-label="Предыдущая игра">‹</button><input id="gameRange" type="range" min="1" max="13" value="1" step="1" aria-label="Выбрать игру в каталоге"><button type="button" id="gameNext" aria-label="Следующая игра">›</button></div>
+ <p id="gameBrowserHint" aria-live="polite">Ползунок переключает игры и прокручивает каталог к выбранной карточке.</p>
+</div>
+<div class="game-grid">
+<article class="game-card"><a class="game-cover keystorm-cover" href="keystorm.html" aria-label="Учиться в KeyStorm"><div class="cover-noise"></div><div class="cover-orbit"></div><span class="cover-label">N1KMEL'S HUB STUDY ORIGINAL</span><span class="cover-spark spark-left">✦</span><span class="cover-spark spark-right">✧</span><div class="ks-cover-art"><div class="ks-orbit-ring"></div><div class="ks-console"><div class="ks-keys"><i>Q</i><i>W</i><i>E</i><i>R</i><i>T</i><i>A</i><i>S</i><i>D</i><i>F</i><i>G</i><i class="wide">SPACE</i><i>↵</i><i>⌫</i></div></div><div class="ks-float ks-f1">H₂O</div><div class="ks-float ks-f2">x²</div><div class="ks-float ks-f3">ДНК</div><div class="ks-float ks-f4">+5 ПРЕДМЕТОВ</div></div><div class="cover-title">KEY<br><b>STORM</b></div><span class="cover-play">▶</span></a><div class="game-info"><div class="game-info-main"><div class="game-category">ОБУЧЕНИЕ <span>·</span> 9 КЛАСС</div><h3>KeyStorm — Учись играя</h3><p>Химия, русский, математика и ещё 5 предметов. Запоминай термины через игру!</p></div><div class="game-info-bottom"><span class="game-status"><i></i> Доступна</span><a class="play-link" href="keystorm.html">Учиться <span>↗</span></a></div></div></article><article class="game-card"><a class="game-cover literature-cover" href="literary-expert.html" aria-label="Играть в Литературный знаток"><div class="cover-noise"></div><div class="cover-orbit"></div><span class="cover-label">N1KMEL'S HUB ORIGINAL</span><span class="cover-spark spark-left">✦</span><span class="cover-spark spark-right">✧</span><div class="literature-emblem" aria-hidden="true"><img src="assets/games/literary-expert.svg?v=1" alt="" loading="lazy" decoding="async"></div><div class="cover-title">ЛИТЕРАТУРНЫЙ<br><b>ЗНАТОК</b></div><span class="cover-play">▶</span></a><div class="game-info"><div class="game-info-main"><div class="game-category">ВИКТОРИНА <span>·</span> ЛИТЕРАТУРА</div><h3>Литературный знаток</h3><p>Проверь знания писателей, героев и известных произведений.</p></div><div class="game-info-bottom"><span class="game-status"><i></i> Доступна</span><a class="play-link" href="literary-expert.html">Играть <span>↗</span></a></div></div></article><article class="game-card"><a class="game-cover space-cover" href="cosmic-survivor.html" aria-label="Играть в Космического выживальщика"><div class="cover-noise"></div><div class="cover-orbit"></div><span class="cover-label">N1KMEL'S HUB ORIGINAL</span><span class="cover-spark spark-left">✦</span><span class="cover-spark spark-right">✧</span><div class="space-emblem" aria-hidden="true"><img src="assets/games/cosmic-survivor.svg?v=2" alt="" loading="lazy" decoding="async"></div><div class="cover-title">КОСМИЧЕСКИЙ<br><b>ВЫЖИВАЛЬЩИК</b></div><span class="cover-play">▶</span></a><div class="game-info"><div class="game-info-main"><div class="game-category">АРКАДА <span>·</span> КОСМОС</div><h3>Космический выживальщик</h3><p>Управляй кораблём, избегай астероидов и собирай звёзды!</p></div><div class="game-info-bottom"><span class="game-status"><i></i> Доступна</span><a class="play-link" href="cosmic-survivor.html">Играть <span>↗</span></a></div></div></article><article class="game-card"><a class="game-cover shawarma-cover" href="shawarma-master.html?v=mesh02" aria-label="Играть в Shawarma Master"><div class="cover-noise"></div><div class="cover-orbit"></div><span class="cover-label">N1KMEL'S HUB ORIGINAL</span><span class="cover-spark spark-left">✦</span><span class="cover-spark spark-right">✧</span><div class="shawarma-emblem" aria-hidden="true"><img src="assets/games/shawarma-master-photo.webp?v=3" alt="" loading="lazy" decoding="async"></div><div class="cover-title">SHAWARMA<br><b>MASTER</b></div><span class="cover-play">▶</span></a><div class="game-info"><div class="game-info-main"><div class="game-category">АРКАДА <span>·</span> КУЛИНАРИЯ</div><h3>Shawarma Master</h3><p>Собирай заказы по рецепту, зарабатывай комбо и стань мастером шавермы!</p></div><div class="game-info-bottom"><span class="game-status"><i></i> Доступна</span><a class="play-link" href="shawarma-master.html">Играть <span>↗</span></a></div></div></article>
+<article class="game-card"><a class="game-cover tictactoe-cover" href="classics.html" aria-label="Играть в Крестики-нолики"><div class="cover-noise"></div><div class="cover-orbit"></div><span class="cover-label">ДУЭЛЬ · ЛОГИКА</span><span class="cover-spark spark-left">✦</span><span class="cover-spark spark-right">✧</span><div class="ttt-emblem"><span>×</span><span>○</span></div><div class="cover-title">КРЕСТИКИ<br><b>И НОЛИКИ</b></div><span class="cover-play">▶</span></a><div class="game-info"><div class="game-info-main"><div class="game-category">ЛОГИКА <span>·</span> ДУЭЛЬ</div><h3>Крестики-нолики</h3><p>Сразись с умным ботом или сыграй вдвоём на одном устройстве.</p></div><div class="game-info-bottom"><span class="game-status"><i></i> Доступна</span><a class="play-link" href="classics.html">Играть <span>↗</span></a></div></div></article><article class="game-card"><a class="game-cover reaction-cover" href="reaction.html" aria-label="Играть в Реакция"><div class="cover-noise"></div><div class="cover-orbit"></div><span class="cover-label">ПРОВЕРЬ СКОРОСТЬ</span><span class="cover-spark spark-left">✦</span><span class="cover-spark spark-right">✧</span><div class="reaction-emblem" aria-hidden="true"><div class="reaction-signal signal-a"><i></i><span>READY</span></div><div class="reaction-watch"><div class="reaction-watch-face"><b>0.00</b><small>SECONDS</small></div><span class="reaction-watch-hand"></span></div><div class="reaction-signal signal-b"><i></i><span>GO!</span></div></div><div class="cover-title">РЕАКЦИЯ<br><b>НА МАКСИМУМ</b></div><span class="cover-play">▶</span></a><div class="game-info"><div class="game-info-main"><div class="game-category">АРКАДА <span>·</span> РЕФЛЕКСЫ</div><h3>Реакция!</h3><p>Дождись зелёного сигнала и проверь, насколько быстро ты реагируешь.</p></div><div class="game-info-bottom"><span class="game-status"><i></i> Доступна</span><a class="play-link" href="reaction.html">Играть <span>↗</span></a></div></div></article><article class="game-card"><a class="game-cover duet-cover" href="duet.html?v=2" aria-label="Играть в ДУЭТ"><div class="cover-noise"></div><div class="cover-orbit"></div><span class="cover-label">N1KMEL'S HUB ORIGINAL · TWO WORLDS</span><span class="cover-spark spark-left">✦</span><span class="cover-spark spark-right">✧</span><div class="duet-art"><div class="duet-preview"><div class="duet-world-card world-a"><span class="world-caption">МИР A</span><div class="tile-board"><i></i><i></i><i class="wall"></i><i></i><i class="player"></i><i></i><i class="wall"></i><i></i><i></i><i></i><i></i><i class="portal"></i></div></div><div class="duet-sync">↔</div><div class="duet-world-card world-b"><span class="world-caption">МИР B</span><div class="tile-board"><i></i><i class="wall"></i><i></i><i></i><i></i><i class="portal"></i><i></i><i class="wall"></i><i></i><i class="player"></i><i></i><i></i></div></div></div><span class="preview-caption">ОДНО ДЕЙСТВИЕ · ДВА МИРА</span></div><div class="cover-title">ДУ<br><b>ЭТ</b></div><span class="cover-play">▶</span></a><div class="game-info"><div class="game-info-main"><div class="game-category">ГОЛОВОЛОМКА <span>·</span> ДВА МИРА</div><h3>ДУЭТ — два мира</h3><p>Одна клавиша управляет двумя персонажами по разным правилам. Найди путь к обоим порталам!</p></div><div class="game-info-bottom"><span class="game-status"><i></i> Доступна</span><a class="play-link" href="duet.html">Играть <span>↗</span></a></div></div></article><article class="game-card"><a class="game-cover coloring-cover" href="coloring.html?v=2" aria-label="Играть в Разукрасить"><div class="cover-noise"></div><div class="cover-orbit"></div><span class="cover-label">N1KMEL CREATIVE · COLOR BY NUMBER</span><span class="cover-spark spark-left">✦</span><span class="cover-spark spark-right">✧</span><div class="coloring-art-v2"><div class="coloring-paper-v2"><div class="paper-top"><span>COLOR STUDIO</span><b>№ 01</b></div><svg class="coloring-picture-v2" viewBox="0 0 250 150" role="img" aria-label="Раскраска с домиком, солнцем и цветами"><path d="M23 116Q48 91 80 112T145 108T226 113V143H23Z" fill="#bcebd5" stroke="#24485a" stroke-width="3"/><circle cx="190" cy="35" r="17" fill="#ffd477" stroke="#24485a" stroke-width="3"/><path d="M72 115V65L113 31L154 65V115Z" fill="#fff" stroke="#24485a" stroke-width="4" stroke-linejoin="round"/><path d="M61 68L113 22L165 68" fill="#f4a6bd" stroke="#24485a" stroke-width="5" stroke-linejoin="round"/><rect x="102" y="81" width="24" height="34" rx="3" fill="#9edcf0" stroke="#24485a" stroke-width="3"/><rect x="81" y="76" width="14" height="14" rx="2" fill="#fff" stroke="#24485a" stroke-width="3"/><rect x="132" y="76" width="14" height="14" rx="2" fill="#fff" stroke="#24485a" stroke-width="3"/><path d="M42 112V91M35 99Q42 87 49 99M36 107Q42 96 48 107M205 119V98M198 106Q205 94 212 106" fill="none" stroke="#24485a" stroke-width="3" stroke-linecap="round"/><path d="M28 44q8-10 16 0q8-10 16 0" fill="none" stroke="#9bb5ca" stroke-width="3" stroke-linecap="round"/></svg><div class="paper-bottom"><span>✿</span><span>РАСКРАСЬ СВОЙ МИР</span><span>✿</span></div></div><div class="coloring-tools-v2"><div class="brush-v2">🖌️</div><div class="palette-v2"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><span>ТВОЯ ПАЛИТРА</span></div><span class="coloring-spark-v2 spark-a">✦</span><span class="coloring-spark-v2 spark-b">✧</span></div><div class="cover-title">РАЗУ<br><b>КРАСИТЬ</b></div><span class="cover-play">▶</span></a><div class="game-info"><div class="game-info-main"><div class="game-category">ТВОРЧЕСТВО <span>·</span> ПО НОМЕРАМ</div><h3>Разукрасить</h3><p>Выбирай одну из десяти больших картинок и раскрашивай её по цифрам. Создай свою яркую галерею!</p></div><div class="game-info-bottom"><span class="game-status"><i></i> Доступна</span><a class="play-link" href="coloring.html">Играть <span>↗</span></a></div></div></article><article class="game-card"><a class="game-cover snake-cover" href="neon-snake.html?v=2" aria-label="Играть в NEON SNAKE: Глитч"><div class="cover-noise"></div><div class="cover-orbit"></div><span class="cover-label">ARCADE RE:IMAGINED · NEON MODE</span><div class="snake-art"><div class="snake-screen"><div class="snake-grid-mini"><i></i><i></i><i class="sn-body"></i><i class="sn-body"></i><i class="sn-head">◆</i><i></i><i class="sn-food">✦</i><i></i><i></i><i class="sn-body"></i><i></i><i></i><i></i><i class="sn-portal">◎</i><i></i><i></i></div><span class="mini-score">SCORE <b>00840</b></span></div><span class="snake-bolt">ϟ</span><span class="snake-pixel">✦</span></div><div class="cover-title">NEON<br><b>SNAKE</b></div><span class="cover-play">▶</span></a><div class="game-info"><div class="game-info-main"><div class="game-category">АРКАДА <span>·</span> РЕТРО-ФУТУРИЗМ</div><h3>NEON SNAKE: Глитч</h3><p>Собирай фрагменты данных, проходи через порталы и не попадай в цифровые помехи!</p></div><div class="game-info-bottom"><span class="game-status"><i></i> Доступна</span><a class="play-link" href="neon-snake.html">Играть <span>↗</span></a></div></div></article>
+
+<article class="game-card">
+<a class="game-cover block-hunt-cover" href="block-hunt.html?v=3" aria-label="Играть в Block Hunt">
+<span class="beta-test-ribbon">✦ BETA VERSION</span>
+<div class="cover-noise"></div><div class="cover-orbit"></div>
+<span class="cover-label">N1KMEL'S HUB ORIGINAL · PUZZLE</span>
+<span class="cover-spark spark-left">✦</span><span class="cover-spark spark-right">✧</span>
+<div class="block-hunt-art" aria-hidden="true">
+<div class="hunt-grid">
+<i class="h1"></i><i class="h2"></i><i class="h3"></i><i class="h4"></i><i class="h5"></i><i class="h6"></i><i class="h7"></i><i class="h8"></i><i class="h9"></i>
+</div>
+<div class="hunt-orb">✦</div>
+<span class="hunt-float hunt-float-a">+240</span><span class="hunt-float hunt-float-b">✧</span><span class="hunt-drag-tag">DRAG &amp; DROP</span>
+</div>
+<div class="cover-title">BLOCK<br><b>HUNT</b></div><span class="cover-play">▶</span>
+</a>
+<div class="game-info"><div class="game-info-main"><div class="game-category">ГОЛОВОЛОМКА <span>·</span> PUZZLE</div><h3>Block Hunt</h3><p>Перетаскивай неоновые фигуры мышью или пальцем, очищай линии и собирай комбо. Проверь свою тактику в Block Hunt!</p></div>
+<div class="game-info-bottom"><span class="game-status"><i></i> Доступна</span><a class="play-link" href="block-hunt.html?v=3">Играть <span>↗</span></a></div></div>
+</article><article class="game-card"><a class="game-cover shard-cover" href="neon-shards.html?v=2" aria-label="Играть в Neon Shards"><div class="cover-noise"></div><div class="cover-orbit"></div><span class="cover-label">N1KMEL'S HUB · SWIPE TO CONNECT</span><span class="cover-spark spark-left">✦</span><span class="cover-spark spark-right">✧</span><div class="shard-art" aria-hidden="true"><i>◆</i><i>⬟</i><i>✦</i><i>◆</i><i>⬢</i></div><div class="cover-title">NEON<br><b>SHARDS</b></div><span class="cover-play">▶</span></a><div class="game-info"><div class="game-info-main"><div class="game-category">ГОЛОВОЛОМКА <span>·</span> ТРИ В РЯД</div><h3>Neon Shards</h3><p>Перетаскивай объёмные неоновые кристаллы, собирай комбо и запускай яркие цепные реакции.</p></div><div class="game-info-bottom"><span class="game-status"><i></i> Доступна</span><a class="play-link" href="neon-shards.html?v=2">Играть <span>↗</span></a></div></div></article>
+
+
+
+<article class="game-card arcade-launch-card"><a class="game-cover pro-golf-cover" href="arcade.html?mode=mini-golf" aria-label="Играть в Mini Golf">
+<span class="cover-label">N1KMEL'S HUB · MINI COURSE</span><div class="golf-mesh"></div><div class="golf-orbit"></div>
+<div class="golf-scene" aria-hidden="true"><div class="golf-sun"></div><div class="golf-course"><i class="golf-hole"></i><i class="golf-ball"></i><i class="golf-flag">⚑</i></div><span class="golf-sticker">5 ЛУНОК</span><i class="golf-spark gs-one">✦</i><i class="golf-spark gs-two">✧</i></div>
+<div class="cover-title">MINI<br><b>GOLF</b></div><span class="cover-play">▶</span></a>
+<div class="game-info"><div class="game-info-main"><div class="game-category">СПОРТ <span>·</span> ФИЗИКА <span>·</span> 5 ЛУНОК</div><h3>Mini Golf</h3><p>Маленькие поля, большие попадания! Рассчитывай силу удара, обходи препятствия и пройди все пять лунок.</p></div><div class="game-info-bottom"><span class="game-status"><i></i> Доступна</span><a class="play-link" href="arcade.html?mode=mini-golf">Играть <span>↗</span></a></div></div></article>
+
+<article class="game-card arcade-launch-card"><a class="game-cover pro-pong-cover" href="arcade.html?mode=neon-pong" aria-label="Играть в Пончик-Понг против бота">
+<span class="cover-label">N1KMEL'S HUB · SWEET DUEL</span><div class="pong-mesh"></div><div class="pong-orbit"></div>
+<div class="pong-scene" aria-hidden="true"><i class="pong-paddle pp-left"></i><i class="pong-paddle pp-right"></i><div class="pong-donut"><span>♡</span></div><i class="pong-ball"></i><i class="pong-line"></i><b class="pong-score">05 : 03</b><i class="pong-glint">✦</i><span class="pong-sprinkle sprinkle-a">✦</span><span class="pong-sprinkle sprinkle-b">✧</span></div>
+<div class="cover-title">ПОНЧИК<br><b>ПОНГ</b></div><span class="cover-play">▶</span></a>
+<div class="game-info"><div class="game-info-main"><div class="game-category">МИЛАЯ АРКАДА <span>·</span> ПРОТИВ БОТА</div><h3>Пончик-Понг</h3><p>Сладкая дуэль один на один! Управляй ракеткой, обыграй бота и выбери комфортную сложность.</p></div><div class="game-info-bottom"><span class="game-status"><i></i> Доступна</span><a class="play-link" href="arcade.html?mode=neon-pong">Играть <span>↗</span></a></div></div></article>
+
+
+
+</div>
+
+
+</section>
+<section class="updates-section page-wrap" id="updates" aria-labelledby="updates-title">
+ <div class="section-topline"><span>ЖУРНАЛ ПРОЕКТА</span><span class="section-line"></span><span>CHANGELOG</span></div>
+ <div class="section-heading updates-heading"><div><div class="eyebrow"><i></i> N1KMEL'S HUB · DEVLOG</div><h2 id="updates-title">История <span>обновлений</span></h2></div><p>Главные улучшения, новые возможности и изменения игрового пространства — в одном месте.</p></div>
+ <div class="updates-list">
+  <article class="update-entry update-current"><div class="update-marker"><span>✦</span></div><div class="update-content"><div class="update-meta"><span class="update-tag">ПОСЛЕДНЕЕ</span><span>ИНТЕРФЕЙС И АРКАДЫ</span></div><h3>Новая история обновлений и Пончик-Понг</h3><p>Добавлен отдельный журнал изменений. Карточка Пончик-Понга получила более понятную игровую сцену: мяч движется между ракетками, анимация согласована с направлением игры.</p><div class="update-chips"><span>Новая секция</span><span>Анимация мяча</span><span>Карточка игры</span></div></div></article>
+  <article class="update-entry"><div class="update-marker"><span>❄</span></div><div class="update-content"><div class="update-meta"><span class="update-tag">ЗИМНИЙ ВЫПУСК</span><span>ДИЗАЙН</span></div><h3>Winter Premium</h3><p>Зимняя цветовая палитра, снежные акценты, сияние, обновлённые карточки и декоративные эффекты главной страницы.</p><div class="update-chips"><span>Зимняя тема</span><span>Сияние</span><span>Карточки</span></div></div></article>
+  <article class="update-entry"><div class="update-marker"><span>☰</span></div><div class="update-content"><div class="update-meta"><span class="update-tag">НАВИГАЦИЯ</span><span>МОБИЛЬНАЯ ВЕРСИЯ</span></div><h3>Компактная боковая шторка</h3><p>Меню стало уже и компактнее: переработаны размеры кнопок, интервалы и типографика, добавлены аккуратные состояния открытия и закрытия.</p><div class="update-chips"><span>Адаптивность</span><span>Меньше наложений</span><span>Плавное открытие</span></div></div></article>
+  <article class="update-entry"><div class="update-marker"><span>⚡</span></div><div class="update-content"><div class="update-meta"><span class="update-tag">ПРОИЗВОДИТЕЛЬНОСТЬ</span><span>ОПТИМИЗАЦИЯ</span></div><h3>Лёгкая работа на телефонах</h3><p>Снижена нагрузка от декоративных эффектов на мобильных устройствах, отключены лишние анимации карточек и добавлена поддержка предпочтения уменьшенного движения.</p><div class="update-chips"><span>Меньше анимаций</span><span>Плавная прокрутка</span><span>Reduced motion</span></div></div></article>
+  <article class="update-entry"><div class="update-marker"><span>🎮</span></div><div class="update-content"><div class="update-meta"><span class="update-tag">ИГРОВАЯ БИБЛИОТЕКА</span><span>ВОЗМОЖНОСТИ</span></div><h3>Каталог и быстрый выбор игр</h3><p>В хабе доступны поиск по названию, фильтр по жанрам, переключение карточек и локальный рейтинг запусков на устройстве.</p><div class="update-chips"><span>Поиск</span><span>Фильтры</span><span>Рейтинг игр</span></div></div></article>
+ </div>
+ <div class="updates-footer"><span class="updates-live-dot"></span><span>ЖУРНАЛ БУДЕТ ПОПОЛНЯТЬСЯ С КАЖДЫМ НОВЫМ ОБНОВЛЕНИЕМ</span><b>DEVELOPER · @N1kmeL</b></div>
+</section>
+<section class="about-section page-wrap" id="about"><div class="about-icon">✦</div><div><div class="eyebrow"><i></i> О N1KMEL'S HUB</div><h2>Одна точка входа.<br><span>Целый мир игр.</span></h2></div><p>N1kmeL’s Hub — игровой веб-портал с каталогом браузерных мини-игр, авторскими аркадами и учебными развлечениями. Проект объединяет разные жанры в одном адаптивном интерфейсе: быстрый поиск, удобная навигация и запуск игр без установки.</p></section>
+</main>
+<footer class="site-footer page-wrap"><a class="brand footer-brand" href="#"><span class="brand-mark"><img src="assets/logo-mark.svg" alt=""></span><span class="brand-name">N1kmeL's Hub</span></a><nav class="footer-links" aria-label="Документы"><a href="project.html">Характеристика проекта</a><a href="docs.html">Документация</a><a href="terms.html">Соглашение</a></nav><span>ТВОЯ ИГРОВАЯ ВСЕЛЕННАЯ</span><span>© <span id="year"></span> N1kmeL's Hub</span></footer>
+<div class="account-modal" id="accountModal" hidden><section class="account-panel" role="dialog" aria-modal="true" aria-labelledby="accountTitle"><button class="account-close" id="accountClose" type="button" aria-label="Закрыть">×</button><span class="account-kicker">N1KMEL'S HUB · ACCOUNT</span><h2 id="accountTitle">Твой аккаунт</h2><p class="account-subtitle">Войди или создай аккаунт, чтобы пользоваться возможностями хаба.</p><div id="accountFormWrap"><div class="account-tabs"><button type="button" data-account-mode="login" aria-pressed="true">Вход</button><button type="button" data-account-mode="register" aria-pressed="false">Регистрация</button></div><form class="account-form" id="accountForm"><label>Логин<input name="username" required minlength="3" maxlength="20" pattern="[A-Za-z0-9_]+" autocomplete="username" placeholder="Твой логин"></label><label>Пароль<input name="password" type="password" required minlength="6" maxlength="72" autocomplete="current-password" placeholder="От 6 символов"></label><label class="register-only" hidden>Повтори пароль<input name="confirmPassword" type="password" minlength="6" maxlength="72" autocomplete="new-password" placeholder="Повтори пароль"></label><label class="remember-device"><input type="checkbox" name="rememberDevice"> <span>Запомнить это устройство на 30 дней</span></label><button class="account-submit" id="accountSubmit" type="submit">Войти</button><p class="account-message" id="accountMessage" role="status" aria-live="polite"></p></form></div><div id="accountSigned" hidden><div class="account-user"><strong id="accountUserName"></strong><small>Ты вошёл в N1kmeL's Hub</small></div><button class="account-logout" id="accountLogout" type="button">Выйти из аккаунта</button></div></section></div>
+<div class="hub-drawer-backdrop" id="hubDrawerBackdrop" hidden></div>
+<aside class="hub-drawer" id="hubDrawer" role="dialog" aria-modal="true" aria-hidden="true" aria-label="Меню N1kmeL's Hub" tabindex="-1" inert>
+  <div class="drawer-topline"><span class="drawer-status"><i></i> HUB MENU</span><button class="hub-drawer-close" type="button" aria-label="Закрыть меню">×</button></div>
+  <div class="drawer-identity">
+    <div class="drawer-monogram">N<span>✦</span></div>
+    <div class="drawer-title"><span>WELCOME TO</span><b>N1kmeL's Hub</b><small>Твоя игровая вселенная</small></div>
+  </div>
+  <div class="drawer-divider"></div>
+  <label class="drawer-search-label" for="drawerSearch">БЫСТРЫЙ ПОИСК РАЗДЕЛА</label>
+  <input class="drawer-search" id="drawerSearch" type="search" placeholder="Например: игры, Minecraft, аккаунт" autocomplete="off">
+  <div class="drawer-quick-links" aria-label="Быстрые переходы">
+    <a href="#games">🎮 Игры</a><a href="minecraft.html">⛏ Minecraft</a><a href="#updates">✨ Обновления</a>
+  </div>
+  <div class="drawer-section-label">ВСЕ РАЗДЕЛЫ</div>
+  <nav class="hub-drawer-links" aria-label="Основная навигация">
+    <a href="#home"><span class="drawer-link-icon">⌂</span><span class="drawer-link-copy"><b>Главная</b><small>На главную страницу</small></span><i>↗</i></a>
+    <a href="#account" id="accountDrawerOpen"><span class="drawer-link-icon">♙</span><span class="drawer-link-copy"><b>Аккаунт</b><small>Вход и регистрация</small></span><i>↗</i></a>
+    
+    <a href="#games"><span class="drawer-link-icon">▦</span><span class="drawer-link-copy"><b>Игровая библиотека</b><small>Все доступные игры</small></span><i>↗</i></a>
+    <a href="minecraft.html"><span class="drawer-link-icon">⛏</span><span class="drawer-link-copy"><b>Minecraft</b><small>Генератор скинов — скоро</small></span><i>↗</i></a>
+    <a href="ratings.html"><span class="drawer-link-icon">🏆</span><span class="drawer-link-copy"><b>Рейтинг игр</b><small>Оценки и отзывы игроков</small></span><i>↗</i></a>
+    <a href="#about"><span class="drawer-link-icon">✧</span><span class="drawer-link-copy"><b>О проекте</b><small>Что такое N1kmeL's Hub</small></span><i>↗</i></a>
+    <a href="#updates"><span class="drawer-link-icon">✧</span><span class="drawer-link-copy"><b>История обновлений</b><small>Что нового в хабе</small></span><i>↗</i></a>
+    <a href="project.html"><span class="drawer-link-icon">✦</span><span class="drawer-link-copy"><b>Характеристика</b><small>Описание и особенности проекта</small></span><i>↗</i></a>
+  </nav>
+  <section class="drawer-feature">
+    <div class="drawer-feature-head"><span>✦</span> ЗА КАДРОМ ПРОЕКТА</div>
+    <h3>Есть идея или вопрос?</h3>
+    <p>Напиши автору — предложения по новым играм и улучшениям всегда кстати.</p>
+    <a href="https://t.me/R4z3Tnov" target="_blank" rel="noopener">Открыть Telegram <span>↗</span></a><a class="drawer-terms-link" href="terms.html">Прочитать соглашение <span>↗</span></a>
+    <div class="drawer-feature-orb" aria-hidden="true">N</div>
+  </section>
+  <a class="hub-nft-card" href="https://t.me/R4z3Tnov" target="_blank" rel="noopener"><span class="hub-nft-icon">✉</span><span><b>Связаться с автором</b><small>@R4z3Tnov · Telegram</small></span><i>↗</i></a>
+  <div class="hub-drawer-foot"><span class="hub-online-dot"></span><span>N1KMEL'S HUB</span><span class="drawer-foot-version">ИГРАЙ. ОТКРЫВАЙ. ПОБЕЖДАЙ.</span></div>
+</aside>
+<style>
+/* N1kmeL's Hub — custom vector Beta Test covers */
+.beta-test-ribbon{
+ position:absolute;z-index:8;top:15px;right:17px;left:auto;
+ padding:7px 12px;transform:none;border:1px solid #7edcff88;border-radius:999px;
+ background:linear-gradient(110deg,#101d45eF,#173b69eF);
+ color:#bdeeff;font:800 10px/1 system-ui,sans-serif;letter-spacing:1.25px;
+ box-shadow:0 0 18px #379dff33,inset 0 1px #ffffff20;backdrop-filter:blur(8px);
+ pointer-events:none
+}
+.beta-test-ribbon:after{display:none}
+.forest-cover{
+ isolation:isolate;overflow:hidden!important;
+ background:radial-gradient(ellipse at 68% 20%,#384e9c 0,#182451 44%,#080f25 100%)!important;
+ border-color:#5e8be6a8!important;
+ box-shadow:inset 0 1px #ffffff25, inset 0 -40px 65px #03081899,0 18px 44px #060b1e99!important
+}
+.forest-cover:before{
+ content:"";position:absolute;inset:0;z-index:3;pointer-events:none;
+ background:radial-gradient(ellipse at 50% 4%,#8c6fff30,transparent 48%),
+ linear-gradient(180deg,#08142b20 0%,transparent 55%,#07112688 100%);
+ mix-blend-mode:screen
+}
+.forest-cover-scene{z-index:2!important;inset:0!important;filter:saturate(1.15) drop-shadow(0 0 16px #5c83ff28)!important}
+.forest-landscape-v2{display:block;width:100%;height:100%;overflow:visible}
+.forest-planet-rings{transform-box:fill-box;transform-origin:center;animation:forestOrbitSlow 18s linear infinite}
+.forest-starfield circle{animation:forestStarPulse 3.2s ease-in-out infinite alternate}
+.forest-starfield circle:nth-child(2n){animation-delay:-1.4s}
+.forest-nebula{animation:forestNebulaFlow 11s ease-in-out infinite alternate}
+.forest-cover .cover-orbit{z-index:4!important;border-color:#9db7ff77!important;box-shadow:0 0 0 18px #637fff14,0 0 0 42px #8b69ff10,0 0 35px #77baff28!important}
+.forest-cover .cover-label{z-index:7!important;color:#c8eaff!important;background:#0b174dbd!important;border-color:#6ba6ff77!important;box-shadow:0 0 16px #4f7dff2b}
+.forest-cover .cover-title{z-index:7!important;color:#eaf0ff!important;text-shadow:0 0 16px #627bff88,0 4px 18px #050b20!important}
+.forest-cover .cover-title b{color:#83dfff!important;text-shadow:0 0 16px #3b91ff,0 3px 0 #273d7d!important}
+.forest-cover .cover-play{z-index:8!important;background:linear-gradient(145deg,#a4eaff,#718dff)!important;color:#08142d!important;border-color:#dcf7ff!important;box-shadow:0 0 0 6px #7d9dff20,0 0 23px #6c9aff99!important}
+.forest-cover .beta-test-ribbon{border-color:#6bc8ff99;background:linear-gradient(110deg,#101b48ee,#263b7eee);color:#c9f4ff;box-shadow:0 0 18px #459dff44,inset 0 1px #ffffff30}
+.game-card:has(.forest-cover):hover{border-color:#77a9ff;box-shadow:0 22px 55px #0006,0 0 30px #527eff38}
+@keyframes forestOrbitSlow{to{transform:rotate(360deg)}}
+@keyframes forestStarPulse{from{opacity:.4}to{opacity:1}}
+@keyframes forestNebulaFlow{from{opacity:.08;transform:translateX(-8px)}to{opacity:.22;transform:translateX(10px)}}
+
+@media(max-width:600px){
+ .beta-test-ribbon{top:11px;right:12px;padding:6px 9px;font-size:9px}
+ .forest-cover .cover-title{font-size:clamp(25px,7vw,34px)!important;left:16px!important;bottom:15px!important}
+ .forest-cover .cover-play{right:14px!important;bottom:14px!important;width:42px;height:42px}
+}
+@media(prefers-reduced-motion:reduce){
+ .forest-planet-rings,.forest-starfield circle,.forest-nebula{animation:none!important}
+}
+
+/* BLOCK HUNT — neon crystal puzzle cover */
+.block-hunt-cover{isolation:isolate;overflow:hidden!important;background:radial-gradient(ellipse at 50% 38%,#235f78 0,#182c54 43%,#0b1228 100%)!important;border-color:#6edfdc88!important;box-shadow:inset 0 1px #ffffff22,inset 0 -42px 65px #071020aa,0 18px 44px #0008!important}
+.block-hunt-cover:before{content:"";position:absolute;inset:-20%;z-index:0;pointer-events:none;background:repeating-radial-gradient(ellipse at center,transparent 0 28px,#71f5e512 29px 30px,transparent 31px 58px);animation:blockHuntRings 27s linear infinite}
+.block-hunt-cover:after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(130deg,#8ffff016,transparent 44%,#a58cff24),radial-gradient(circle at 50% 45%,transparent 0 24%,#06102388 83%)}
+.block-hunt-cover .cover-orbit{z-index:2!important;border-color:#8cf9ed88!important;box-shadow:0 0 0 18px #68eddf10,0 0 0 40px #9a8cff12,0 0 36px #5ce8e044!important;animation:blockHuntPulse 4s ease-in-out infinite}
+.block-hunt-art{position:absolute;z-index:3;inset:7% 0 22%;display:grid;place-items:center}
+.hunt-grid{display:grid;grid-template-columns:repeat(3,clamp(32px,5vw,48px));gap:7px;padding:15px;border:1px solid #a4fff077;border-radius:20px;background:#071729a8;box-shadow:0 18px 38px #02091499,0 0 34px #4de4d933;transform:perspective(500px) rotateX(13deg) rotateZ(-8deg);animation:blockHuntFloat 4s ease-in-out infinite}
+.hunt-grid i{display:block;aspect-ratio:1;border-radius:8px;background:linear-gradient(145deg,#9affef,#27aeb8);border:1px solid #d6fff4aa;box-shadow:inset 0 2px #ffffff99,0 5px 10px #020b1e88,0 0 15px #4ce9db55}
+.hunt-grid .h2,.hunt-grid .h6{background:linear-gradient(145deg,#e0c0ff,#825be8);border-color:#ebd9ff}
+.hunt-grid .h3,.hunt-grid .h7{background:linear-gradient(145deg,#ffd6a0,#e98b49);border-color:#ffe3ba}
+.hunt-grid .h4{opacity:.15;box-shadow:none;background:#6b82a0}
+.hunt-grid .h8{background:linear-gradient(145deg,#ffb5d6,#db559a);border-color:#ffe0ee}
+.hunt-orb{position:absolute;right:22%;top:3%;width:36px;height:36px;display:grid;place-items:center;border:1px solid #b7a9ff99;border-radius:12px;background:linear-gradient(145deg,#c7b1ff,#8069ed);color:#fff;font-size:20px;box-shadow:0 0 24px #a58cff88;animation:blockHuntSpark 3s ease-in-out infinite}
+.hunt-float{position:absolute;color:#b9fff3;font-weight:1000;text-shadow:0 0 15px #64eee5}
+.hunt-float-a{left:21%;top:23%;font-size:13px;transform:rotate(-12deg)}
+.hunt-float-b{right:22%;bottom:12%;font-size:28px;animation:blockHuntSpark 2.3s ease-in-out infinite reverse}
+.block-hunt-cover .cover-label{z-index:6!important;color:#c9fff6!important;background:#0b1b35c9!important;border:1px solid #67e8dc66!important;border-radius:999px;padding:7px 11px;backdrop-filter:blur(8px)}
+.block-hunt-cover .cover-title{z-index:7!important;color:#f2fffe!important;text-shadow:0 3px 0 #173a59,0 0 18px #5ce8e088!important}
+.block-hunt-cover .cover-title b{color:#8ef6e9!important;text-shadow:0 3px 0 #225b73,0 0 18px #59e9e4!important}
+.block-hunt-cover .cover-spark{z-index:7!important;color:#b6fff6!important;text-shadow:0 0 14px #5ce8e0;animation:blockHuntSpark 2.6s ease-in-out infinite}
+.block-hunt-cover .spark-right{animation-delay:-1.2s}
+.block-hunt-cover .cover-play{z-index:8!important;background:linear-gradient(145deg,#c4fff2,#71d9e8)!important;color:#0c273a!important;border:1px solid #e5fffa!important;box-shadow:0 0 0 6px #67e8dc22,0 7px 22px #061321bb}
+.game-card:has(.block-hunt-cover):hover{border-color:#73eee0;box-shadow:0 22px 55px #0006,0 0 30px #55dacf30}
+@keyframes blockHuntRings{to{transform:rotate(360deg)}}
+@keyframes blockHuntFloat{0%,100%{translate:0 0}50%{translate:0 -8px}}
+@keyframes blockHuntPulse{0%,100%{transform:scale(1);opacity:.7}50%{transform:scale(1.08);opacity:1}}
+@keyframes blockHuntSpark{0%,100%{opacity:.65;transform:translateY(0) scale(.9)}50%{opacity:1;transform:translateY(-5px) scale(1.12)}}
+@media(max-width:600px){.block-hunt-cover .cover-title{font-size:clamp(25px,7vw,34px)!important;left:16px!important;bottom:15px!important}.block-hunt-cover .cover-play{right:14px!important;bottom:14px!important;width:42px;height:42px}.hunt-grid{grid-template-columns:repeat(3,34px);gap:6px;padding:12px}}
+@media(prefers-reduced-motion:reduce){.block-hunt-cover:before,.block-hunt-cover .cover-orbit,.hunt-grid,.hunt-orb,.hunt-float-b,.block-hunt-cover .cover-spark{animation:none!important}}
+
+
+/* FIX SVG TRANSFORMS: animate lighting, never overwrite the artwork's translate() coordinates */
+.forest-cover .forest-sun-rays{animation:forestSunBreath 3.4s ease-in-out infinite alternate!important}
+.forest-cover .cover-timka{animation:timkaWarmLight 3.6s ease-in-out infinite!important}
+.forest-cover .cover-envelope{animation:letterWarmLight 3.1s ease-in-out infinite!important}
+.forest-cover .cover-acorn{animation:acornWarmLight 4.2s ease-in-out infinite!important}
+.forest-cover .forest-flower,.forest-cover .cover-flower{animation:flowerWarmLight 3.2s ease-in-out infinite!important}
+@keyframes forestSunBreath{from{opacity:.38;filter:brightness(1)}to{opacity:.7;filter:brightness(1.35)}}
+@keyframes timkaWarmLight{0%,100%{filter:drop-shadow(0 5px 3px #173d3040) brightness(1)}50%{filter:drop-shadow(0 8px 9px #173d3066) brightness(1.08)}}
+@keyframes letterWarmLight{0%,100%{filter:drop-shadow(0 3px 2px #624a2b33)}50%{filter:drop-shadow(0 5px 7px #fff1c988) brightness(1.08)}}
+@keyframes acornWarmLight{0%,100%{filter:drop-shadow(0 3px 2px #3b281c44)}50%{filter:drop-shadow(0 6px 8px #ffe29b99) brightness(1.12)}}
+@keyframes flowerWarmLight{0%,100%{filter:brightness(1);opacity:.88}50%{filter:brightness(1.28) drop-shadow(0 0 6px #fff0b5);opacity:1}}
+@media(prefers-reduced-motion:reduce){
+.forest-cover .forest-sun-rays,.forest-cover .cover-timka,.forest-cover .cover-envelope,.forest-cover .cover-acorn,.forest-cover .forest-flower,.forest-cover .cover-flower{animation:none!important}
+}
+
+
+/* Original mobile game covers */
+.prism-cover{isolation:isolate;background:radial-gradient(ellipse at 50% 42%,#245e70 0,#172c4a 48%,#10162c 100%)!important}
+.prism-cover:before{content:"";position:absolute;inset:-30%;background:repeating-conic-gradient(from 0deg at 50% 50%,#a6ffe51a 0 7deg,transparent 7deg 18deg);animation:prismSpin 32s linear infinite}
+@keyframes prismSpin{to{transform:rotate(360deg)}}
+.prism-art{position:absolute;left:50%;top:45%;width:170px;height:130px;transform:translate(-50%,-50%) rotate(-12deg);display:grid;grid-template-columns:repeat(3,1fr);gap:9px;z-index:2}
+.prism-art i{border-radius:13px;transform:rotate(45deg);background:linear-gradient(145deg,#aaffdf,#20b89e);box-shadow:0 8px 18px #061a2a88,inset 0 2px 4px #fff9;animation:prismFloat 2.8s ease-in-out infinite}
+.prism-art i:nth-child(3n+2){background:linear-gradient(145deg,#d8b7ff,#8b65e9);animation-delay:-.6s}.prism-art i:nth-child(3n){background:linear-gradient(145deg,#ffe7a4,#e69a45);animation-delay:-1.2s}
+@keyframes prismFloat{50%{transform:translateY(-7px) rotate(55deg)}}
+.prism-cover .cover-title{z-index:3;color:#eafff8}.prism-cover .cover-title b{color:#a5ffe0}.prism-cover .cover-play{z-index:4;background:linear-gradient(145deg,#d5fff1,#69e6c8);color:#123044}
+.orbit-cover{isolation:isolate;background:radial-gradient(ellipse at 50% 44%,#315c9a 0,#17264c 52%,#0b142b 100%)!important}
+.orbit-art{position:absolute;z-index:2;left:50%;top:43%;width:190px;height:150px;transform:translate(-50%,-50%)}
+.orbit-ring-a,.orbit-ring-b{position:absolute;left:50%;top:50%;border:2px solid #91dfff99;border-radius:50%;transform:translate(-50%,-50%) rotate(-25deg);width:145px;height:95px;box-shadow:0 0 20px #6acfff44}
+.orbit-ring-b{width:110px;height:130px;transform:translate(-50%,-50%) rotate(35deg);border-style:dashed;border-color:#9cf5dc88}
+.orbit-core{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:48px;height:48px;border-radius:15px;display:grid;place-items:center;background:linear-gradient(145deg,#d8fff2,#69aaff);color:#17304d;box-shadow:0 0 32px #75eaffaa;font-size:24px}
+.orbit-dot{position:absolute;left:18%;top:22%;width:15px;height:15px;border-radius:50%;background:#ffdf8a;box-shadow:0 0 20px #ffcf71;animation:orbitDot 3.5s linear infinite}
+@keyframes orbitDot{to{transform:rotate(360deg) translateX(64px) rotate(-360deg)}}
+.orbit-cover .cover-title{z-index:3;color:#edf7ff}.orbit-cover .cover-title b{color:#9adfff}.orbit-cover .cover-play{z-index:4;background:linear-gradient(145deg,#d8f5ff,#7dbdff);color:#13294b}
+@media(prefers-reduced-motion:reduce){.prism-cover:before,.prism-art i,.orbit-dot{animation:none!important}}
+
+/* Neon Shards launch card: faceted floating mesh crystals */
+.shard-cover{background:radial-gradient(ellipse at 50% 42%,#7448cf 0,#30205f 48%,#10152f 100%)!important;box-shadow:inset 0 0 48px #6a52ff24,0 14px 36px #05051e88}
+.shard-cover:after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:radial-gradient(ellipse at 50% 55%,transparent 12%,#060c2a22 68%,#08091e88 100%)}
+.shard-cover .cover-orbit{animation:shard-cover-pulse 4.2s ease-in-out infinite}
+@keyframes shard-cover-pulse{50%{box-shadow:0 0 0 23px #7b7aff18,0 0 0 48px #7b7aff0b,0 0 48px #7af5ff55;opacity:.75}}
+.shard-art{z-index:3!important;gap:12px!important;perspective:850px;transform:rotate(-8deg) translateY(-2px)!important}
+.shard-art:before{content:"";position:absolute;left:50%;top:50%;width:190px;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle,#72eaff22,transparent 67%);filter:blur(4px);pointer-events:none}
+.shard-art i{position:relative!important;display:block!important;width:clamp(34px,5.4vw,58px)!important;aspect-ratio:.82!important;height:auto!important;flex:0 0 auto;font-size:0!important;line-height:0!important;border:1px solid #dcffffb8!important;border-radius:0!important;clip-path:polygon(50% 0,91% 23%,82% 75%,50% 100%,13% 77%,5% 27%)!important;background:linear-gradient(145deg,#f2ffff 0%,#a7f8ff 16%,#53cde9 47%,#3c58bd 100%)!important;box-shadow:0 10px 25px #020927aa,0 0 22px #62eaff77!important;filter:drop-shadow(0 8px 9px #05051f99);transform-style:preserve-3d;animation:shard-card-hover 3s ease-in-out infinite!important}
+.shard-art i:before{content:"";position:absolute;inset:0;background:linear-gradient(145deg,#ffffffc9,#ffffff13 58%);clip-path:polygon(50% 0,50% 52%,5% 27%);pointer-events:none}
+.shard-art i:after{content:"";position:absolute;inset:0;background:linear-gradient(35deg,#07164b55,#ffffff00 48%,#ffffff66 49%,#ffffff00 55%);clip-path:polygon(50% 0,91% 23%,82% 75%,50% 100%,50% 52%);pointer-events:none}
+.shard-art i:nth-child(2){background:linear-gradient(145deg,#fff3cf 0%,#ffc46b 39%,#ed6a89 100%)!important;animation-delay:.22s!important;transform:translateY(8px) rotateY(-16deg)!important}
+.shard-art i:nth-child(3){background:linear-gradient(145deg,#fff0ff 0%,#d29aff 42%,#6849d8 100%)!important;animation-delay:.44s!important;transform:translateY(-5px) rotateY(12deg)!important}
+.shard-art i:nth-child(4){background:linear-gradient(145deg,#d9ffe9 0%,#5ae0b4 46%,#2578a8 100%)!important;animation-delay:.66s!important}
+.shard-art i:nth-child(5){background:linear-gradient(145deg,#e1e8ff 0%,#8da9ff 42%,#4a45a9 100%)!important;animation-delay:.88s!important;transform:translateY(9px) rotateY(16deg)!important}
+@keyframes shard-card-hover{0%,100%{translate:0 0;filter:drop-shadow(0 8px 9px #05051f99)}50%{translate:0 -10px;filter:drop-shadow(0 14px 13px #05051fbb) drop-shadow(0 0 9px #8deeff66)}}
+.shard-cover .cover-title{z-index:4;text-shadow:0 4px 18px #05051fdd,0 0 18px #90faff55}
+.shard-cover .cover-play{z-index:5;box-shadow:0 0 22px #7ceeff44,0 7px 20px #05051f88}
+.shard-cover .cover-label{z-index:5;letter-spacing:1.6px}
+@media(prefers-reduced-motion:reduce){.shard-cover .cover-orbit,.shard-art i{animation:none!important}.shard-art i{translate:0 0!important}}
+
+.arcade-card-art{position:absolute;z-index:2;inset:10% 0 22%;display:grid;place-items:center}
+.arcade-card-art span{font-size:clamp(62px,9vw,92px);filter:drop-shadow(0 0 22px #8ceeff88);animation:arcadeFloat 3s ease-in-out infinite}
+.arcade-card-art i{position:absolute;width:14px;height:14px;border-radius:4px;background:#a6f4ff;box-shadow:0 0 18px #76eaff;animation:arcadeSpark 2.4s ease-in-out infinite}
+.arcade-card-art i:nth-of-type(1){left:22%;top:24%}.arcade-card-art i:nth-of-type(2){right:23%;top:38%;animation-delay:.7s}.arcade-card-art i:nth-of-type(3){left:36%;bottom:4%;animation-delay:1.2s}
+.arcade-block-cover{background:radial-gradient(ellipse at 50% 42%,#276f78,#142b4c 58%,#0b1429)!important}
+.arcade-dash-cover{background:radial-gradient(ellipse at 50% 42%,#b14b8a,#482458 54%,#12152e)!important}
+.arcade-merge-cover{background:radial-gradient(ellipse at 50% 42%,#b27b3b,#51375a 56%,#10162d)!important}
+.arcade-memory-cover{background:radial-gradient(ellipse at 50% 42%,#4778b5,#26336a 56%,#10152e)!important}
+.arcade-reaction-cover{background:radial-gradient(ellipse at 50% 42%,#268c83,#173c54 56%,#0d172b)!important}
+@keyframes arcadeFloat{50%{transform:translateY(-9px) rotate(5deg)}}
+@keyframes arcadeSpark{50%{transform:translateY(-8px) scale(.7);opacity:.5}}
+@media(prefers-reduced-motion:reduce){.arcade-card-art span,.arcade-card-art i{animation:none!important}}
+
+/* NEON SHARDS — refreshed swipe-first launch artwork */
+.shard-cover{isolation:isolate;overflow:hidden!important;background:radial-gradient(ellipse at 50% 40%,#8657e8 0,#35216f 48%,#10152f 100%)!important}
+.shard-cover:before{content:"";position:absolute;inset:-45%;z-index:0;pointer-events:none;background:conic-gradient(from 20deg,transparent 0 18%,#7ceeff22 25%,transparent 34% 48%,#d18cff25 57%,transparent 68% 82%,#7ceeff20 91%,transparent);animation:shardLaunchAurora 18s linear infinite}
+.shard-cover:after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:radial-gradient(ellipse at 50% 48%,transparent 10%,#080b2680 100%),linear-gradient(145deg,#c8faff12,transparent 45%,#d4a0ff20)}
+.shard-cover .shard-art{z-index:3!important;animation:shardLaunchFloat 4.5s ease-in-out infinite;filter:drop-shadow(0 0 22px #80f3ff55)}
+.shard-cover .shard-art i{animation-duration:2.5s!important}
+.shard-cover .cover-title{letter-spacing:1.5px;text-shadow:0 4px 20px #08051f,0 0 22px #9df8ff77!important}
+.shard-cover .cover-label{background:#121638bb;border:1px solid #9af4ff55;border-radius:999px;padding:7px 10px;backdrop-filter:blur(8px)}
+.shard-cover .cover-play{transition:transform .25s,box-shadow .25s;box-shadow:0 0 0 6px #7ceeff1a,0 0 28px #7ceeff88,0 7px 20px #05051f88!important}
+.shard-cover:hover .cover-play{transform:translateY(-4px) scale(1.12);box-shadow:0 0 0 9px #7ceeff22,0 0 38px #7ceeffbb!important}
+.game-card:has(.shard-cover):hover{border-color:#8cf4ff;box-shadow:0 22px 55px #0006,0 0 34px #795cff38}
+@keyframes shardLaunchAurora{to{transform:rotate(360deg)}}
+@keyframes shardLaunchFloat{0%,100%{translate:0 0;rotate:-2deg}50%{translate:0 -7px;rotate:2deg}}
+@media(prefers-reduced-motion:reduce){.shard-cover:before,.shard-cover .shard-art{animation:none!important}.shard-cover .cover-play{transition:none!important}}
+
+</style>
+
+<style id="hub-refresh-v2">
+.game-grid{grid-template-columns:repeat(2,minmax(0,1fr));align-items:stretch;gap:24px}
+.arcade-launch-card{border:1px solid #a8e8ed26;background:linear-gradient(145deg,#102b3b,#0c1d2c);box-shadow:0 14px 36px #020b1644;transition:transform .3s,border-color .3s,box-shadow .3s}
+.arcade-launch-card:hover{transform:translateY(-6px);border-color:#9cebdc88;box-shadow:0 24px 55px #0007,0 0 28px #5bd4bf20}
+.arcade-launch-card .game-cover{height:270px;min-height:250px;border-radius:21px 21px 0 0}
+.arcade-launch-card .game-info{padding:22px 24px 20px}
+.arcade-launch-card .game-info h3{font-size:22px;letter-spacing:-.7px}
+.arcade-launch-card .game-info p{max-width:48ch;min-height:42px}
+.pro-golf-cover{background:radial-gradient(ellipse at 50% 38%,#62d9ad 0,#176c70 44%,#0a2038 100%)!important}
+.golf-sticker{position:absolute;z-index:4;right:calc(50% - 112px);top:16%;padding:7px 11px;border:1px solid #d6fff0a8;border-radius:99px;background:#0e4949c9;color:#d9fff0;font-size:8px;font-weight:1000;letter-spacing:1.5px;box-shadow:0 6px 16px #052b3555;transform:rotate(7deg)}
+.golf-course{width:250px;height:118px;top:34%;border:3px solid #caffedcc;background:linear-gradient(145deg,#6de3b0,#238c83 65%,#175c6c);box-shadow:0 18px 30px #062b3d88,inset 0 3px #ffffff55}
+.golf-course:before{content:"";position:absolute;inset:12px;border:1px dashed #d4fff077;border-radius:50%}
+.golf-ball{width:19px;height:19px;left:32%;top:48%;background:radial-gradient(circle at 32% 28%,#fff,#d8fff3 48%,#72cdb8);box-shadow:0 5px 9px #053d4266,0 0 15px #d8fff099}
+.golf-hole{width:22px;height:9px;right:17%;bottom:20%;background:#062e3a;box-shadow:0 3px 0 #a4f6db55}
+.golf-flag{right:15%;top:16%;color:#fff2b4;font-size:34px;text-shadow:0 0 12px #ffe6a0}
+.pro-pong-cover{background:radial-gradient(ellipse at 50% 38%,#9c79d8 0,#55418f 45%,#1c2447 100%)!important}
+.pro-pong-cover:before{background:repeating-radial-gradient(ellipse at center,transparent 0 26px,#ffe2fa16 27px 28px,transparent 29px 56px),repeating-linear-gradient(125deg,transparent 0 26px,#c9b4ff0c 27px 28px,transparent 29px 54px);animation:pongSweetMesh 27s linear infinite}
+@keyframes pongSweetMesh{to{transform:rotate(360deg)}}
+.pro-pong-cover .pong-orbit{border-color:#ffe4f5a0;box-shadow:0 0 0 19px #ffe3f50c,0 0 0 40px #ffe3f508,0 0 35px #ffbce733}
+.pong-scene{inset:7% 0 22%}
+.pong-donut{position:absolute;z-index:3;width:100px;height:100px;border:18px solid #ffc6df;border-radius:50%;background:radial-gradient(circle,#654277 0 20%,#ffd7e8 22% 45%,#f6a8cf 70%);box-shadow:0 12px 24px #29113d99,0 0 25px #ffd0ee77,inset 0 3px 8px #fff9;animation:donutBounce 3.1s ease-in-out infinite}
+.pong-donut:before{content:"";position:absolute;inset:-17px;border:5px dotted #fff1b8;border-radius:50%;transform:rotate(18deg)}
+.pong-donut span{position:absolute;inset:0;display:grid;place-items:center;color:#fff4fb;font-size:24px;text-shadow:0 2px 8px #9e5487}
+@keyframes donutBounce{0%,100%{translate:0 0;rotate:-8deg}50%{translate:0 -10px;rotate:8deg}}
+.pong-paddle{z-index:4;border-radius:99px!important;box-shadow:0 0 18px currentColor}
+.pp-left{background:linear-gradient(#c8fff0,#6de4c7)!important;color:#9dffe4}
+.pp-right{background:linear-gradient(#ffe2f4,#e8a8e4)!important;color:#ffc4f0}
+.pong-ball{z-index:5;width:15px;height:15px;border-radius:50%;background:#fff6c9;box-shadow:0 0 18px #fff1b8,0 0 35px #ffdc9b;animation:pongSweetBall 2.2s ease-in-out infinite}
+@keyframes pongSweetBall{0%,100%{transform:translate(-44px,-22px)}50%{transform:translate(54px,20px)}}
+.pong-score{z-index:2;top:5%;color:#fff0fb;font-size:14px;letter-spacing:5px;text-shadow:0 0 13px #ffc5ec}
+.pong-sprinkle{position:absolute;z-index:4;color:#fff0b8;text-shadow:0 0 12px #fff0b8;font-size:20px;animation:sweetTwinkle 2.5s ease-in-out infinite}
+.sprinkle-a{left:22%;top:16%}.sprinkle-b{right:20%;bottom:10%;animation-delay:1.1s}
+@keyframes sweetTwinkle{50%{opacity:.35;transform:scale(.7) rotate(40deg)}}
+.pro-pong-cover .cover-title{font-size:25px;line-height:.95;letter-spacing:1px;color:#fff5fc;text-shadow:0 3px 16px #281640}
+.pro-pong-cover .cover-title b{font-size:36px;color:#ffe1f2}
+.pro-pong-cover .cover-play{background:linear-gradient(145deg,#ffe6f3,#c8f6e9)!important;color:#50345e!important;box-shadow:0 0 24px #ffc8e877}
+.game-card:has(.pro-pong-cover):hover{border-color:#ffc9edaa;box-shadow:0 24px 55px #0007,0 0 30px #eaa9e52b}
+.game-card:has(.pro-golf-cover):hover{border-color:#8df4d5aa;box-shadow:0 24px 55px #0007,0 0 30px #4ce2b72a}
+.game-browser{margin:0 0 24px;padding:18px 20px;border:1px solid #a7e8e52c;border-radius:18px;background:linear-gradient(135deg,#102b3adf,#0d1e2ddd);box-shadow:0 12px 30px #020b1644,inset 0 1px #ffffff12}
+.browser-top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:10px}
+.browser-top label{color:#dffaf5;font-size:11px;font-weight:900;letter-spacing:.6px}
+.browser-top output{color:#a9e9df;font-size:10px;font-weight:800}
+.browser-tools{display:grid;grid-template-columns:1fr minmax(145px,.36fr);gap:10px}
+.browser-tools input,.browser-tools select{width:100%;min-width:0;height:42px;padding:0 13px;border:1px solid #a8e8e536;border-radius:11px;background:#071a29;color:#eafffb;font:700 11px Manrope,system-ui;outline:none}
+.browser-tools input:focus,.browser-tools select:focus{border-color:#8de5d0;box-shadow:0 0 0 3px #8de5d022}
+.browser-tools input::placeholder{color:#7f9da7}
+.browser-slider-row{display:grid;grid-template-columns:38px 1fr 38px;align-items:center;gap:12px;margin-top:13px}
+.browser-slider-row button{height:36px;border:1px solid #a8e8e53b;border-radius:11px;background:#a8e8e50d;color:#cffff2;font-size:22px;font-weight:700;cursor:pointer;transition:background .2s,transform .2s}
+.browser-slider-row button:hover{background:#8de5d022;transform:translateY(-2px)}
+#gameRange{width:100%;height:7px;margin:0;border-radius:99px;appearance:none;-webkit-appearance:none;cursor:pointer;background:linear-gradient(90deg,#77ddc5,#9bdfff 55%,#d4b4ff)}
+#gameRange::-webkit-slider-thumb{-webkit-appearance:none;width:20px;height:20px;border:3px solid #eafffb;border-radius:50%;background:#55cdb8;box-shadow:0 0 0 5px #7ce8d022,0 2px 9px #020b16}
+#gameRange::-moz-range-thumb{width:14px;height:14px;border:3px solid #eafffb;border-radius:50%;background:#55cdb8;box-shadow:0 0 0 5px #7ce8d022}
+#gameBrowserHint{margin:9px 0 0;color:#85aab4;font-size:9px;line-height:1.5}
+.game-card.is-slider-active{outline:2px solid #8de5d077;outline-offset:3px}
+.game-card[hidden]{display:none!important}
+.mobile-menu{width:44px;height:44px;display:none;place-content:center;gap:6px;border:1px solid #a8e8e52e;border-radius:14px;background:linear-gradient(145deg,#b7f0df12,#9bdfff0b);box-shadow:0 6px 18px #020b1640;transition:transform .25s,border-color .25s,background .25s}
+.mobile-menu:hover{transform:translateY(-2px);border-color:#8de5d088;background:#a8e8e51a}
+.mobile-menu span{width:19px;height:2px;margin:0;background:linear-gradient(90deg,#c7fff0,#91dfff);border-radius:99px;transition:transform .28s cubic-bezier(.2,.8,.2,1),width .25s}
+.mobile-menu span:last-child{width:13px;margin-left:6px}
+.mobile-menu[aria-expanded="true"] span:first-child{transform:translateY(4px) rotate(45deg)}
+.mobile-menu[aria-expanded="true"] span:last-child{width:19px;margin-left:0;transform:translateY(-4px) rotate(-45deg)}
+.hub-drawer-backdrop{background:#03101dcc!important;backdrop-filter:blur(13px) saturate(1.15)!important;transition:opacity .38s!important}
+.hub-drawer{width:min(430px,92vw)!important;padding:clamp(20px,4vw,30px)!important;gap:18px!important;color:#eafffb!important;border-left:1px solid #9de8e34d!important;background:radial-gradient(ellipse at 100% 0,#3e9a9460,transparent 44%),radial-gradient(ellipse at 0 100%,#375f9b40,transparent 46%),linear-gradient(155deg,#102d3d 0%,#0b1c2c 60%,#101d35 100%)!important;box-shadow:-28px 0 90px #0009,inset 1px 0 #ffffff12!important;overscroll-behavior:contain}
+.hub-drawer.is-open{animation:drawerSettle .48s cubic-bezier(.2,.8,.2,1) both}
+@keyframes drawerSettle{0%{filter:brightness(.8)}55%{filter:brightness(1.08)}100%{filter:brightness(1)}}
+.drawer-topline{display:flex;align-items:center;justify-content:space-between;min-height:38px}
+.drawer-status{display:flex;align-items:center;gap:9px;color:#a8eadd;font-size:9px;font-weight:1000;letter-spacing:2px}
+.drawer-status i,.hub-online-dot{width:7px;height:7px;border-radius:50%;background:#83e0c1;box-shadow:0 0 12px #83e0c1}
+.hub-drawer .hub-drawer-close{width:42px;height:42px;border:1px solid #a8e8e53b;border-radius:14px;background:#ffffff0b;color:#cffff2;font-size:25px}
+.drawer-identity{display:flex;align-items:center;gap:14px;padding:16px;border:1px solid #a8e8e52b;border-radius:19px;background:linear-gradient(110deg,#a8e8e514,#9bdfff09);box-shadow:inset 0 1px #ffffff12}
+.drawer-monogram{position:relative;flex:0 0 52px;width:52px;height:52px;display:grid;place-items:center;border:1px solid #c5fff08a;border-radius:17px;background:linear-gradient(145deg,#b7f0df,#65bce0);color:#123247;font-size:26px;font-weight:1000;box-shadow:0 7px 22px #54c7c044}
+.drawer-monogram span{position:absolute;right:-5px;top:-7px;color:#ffe3a2;font-size:15px;text-shadow:0 0 12px #ffe3a2}
+.drawer-title{display:grid;gap:4px;min-width:0}.drawer-title>span{color:#8dbbc4;font-size:7px;font-weight:1000;letter-spacing:2px}.drawer-title b{color:#f1fffc;font-size:17px;letter-spacing:-.4px}.drawer-title small{color:#a7d8d6;font-size:9px}
+.drawer-divider{height:1px;background:linear-gradient(90deg,transparent,#a8e8e54d,transparent)}
+.drawer-section-label{color:#86b7c0;font-size:8px;font-weight:1000;letter-spacing:2px}
+.hub-drawer .hub-drawer-links{display:grid;gap:9px}
+.hub-drawer .hub-drawer-links a{min-height:62px;display:flex;align-items:center;gap:12px;padding:11px 13px;border:1px solid #a8e8e525;border-radius:15px;background:linear-gradient(110deg,#ffffff0b,#ffffff04);color:#eafffb;transition:transform .22s,border-color .22s,background .22s}
+.hub-drawer .hub-drawer-links a:hover{transform:translateX(-4px);border-color:#8de5d077;background:#9cebdc12}
+.drawer-link-icon{flex:0 0 36px;width:36px;height:36px;display:grid;place-items:center;border-radius:11px;background:#8de5d018;color:#aaf0dc;font-size:18px}
+.drawer-link-copy{display:grid;gap:3px}.drawer-link-copy b{font-size:11px;font-weight:900}.drawer-link-copy small{color:#8eafb9;font-size:9px}
+.hub-drawer .hub-drawer-links a>i{margin-left:auto;color:#8cdccf;font-size:17px;font-style:normal}
+.drawer-feature{margin:0!important;border-color:#8ee6d34a!important;background:linear-gradient(135deg,#164b55 0%,#123344 60%,#172c49 100%)!important}
+.drawer-terms-link{display:flex;align-items:center;justify-content:space-between;padding:12px 14px;border:1px solid #a8e8e52b;border-radius:13px;background:#a8e8e509;color:#bdeee6;font-size:10px;font-weight:900}
+.hub-drawer .hub-drawer-foot{margin-top:auto;padding-top:14px;border-top:1px solid #a8e8e522;color:#91bfc2;font-size:8px;letter-spacing:1.5px}
+@media(max-width:700px){.mobile-menu{display:grid}.game-grid{grid-template-columns:minmax(0,1fr);gap:16px}.arcade-launch-card .game-cover{height:245px;min-height:235px}.browser-tools{grid-template-columns:1fr}.game-browser{padding:15px}.arcade-launch-card .game-info{padding:19px}.arcade-launch-card .game-info p{min-height:0}}
+@media(prefers-reduced-motion:reduce){.pro-pong-cover:before,.pong-donut,.pong-ball,.pong-sprinkle,.pro-golf-cover .cover-orbit,.mobile-menu span,.hub-drawer.is-open{animation:none!important;transition:none!important}}
+</style><style id="updates-and-pong-refresh">
+.updates-section{padding:68px 0 76px;scroll-margin-top:96px}
+.updates-heading{margin-bottom:28px}
+.updates-list{position:relative;display:grid;gap:13px;max-width:930px;margin:0 auto}
+.updates-list:before{content:"";position:absolute;left:22px;top:25px;bottom:25px;width:1px;background:linear-gradient(#a8f4df88,#9fdcff44,#bda6ff44,transparent)}
+.update-entry{position:relative;display:grid;grid-template-columns:46px minmax(0,1fr);gap:14px;align-items:start}
+.update-marker{position:relative;z-index:1;width:45px;height:45px;display:grid;place-items:center;border:1px solid #a8e8e54a;border-radius:15px;background:linear-gradient(145deg,#173e4c,#17243d);color:#bdf6e9;font-size:18px;box-shadow:0 8px 22px #020b1644,inset 0 1px #ffffff1a}
+.update-current .update-marker{border-color:#ffe0a080;color:#ffe0a0;box-shadow:0 0 22px #ffe0a01b,inset 0 1px #ffffff1a}
+.update-content{min-width:0;padding:17px 19px;border:1px solid #a8e8e52b;border-radius:17px;background:linear-gradient(125deg,#153342d9,#101d31e8 70%,#17213b);box-shadow:0 12px 30px #020b1633,inset 0 1px #ffffff0b;transition:border-color .2s,transform .2s}
+.update-entry:hover .update-content{transform:translateX(3px);border-color:#a8e8e56b}
+.update-meta{display:flex;align-items:center;gap:10px;flex-wrap:wrap;color:#8dbdc1;font-size:8px;font-weight:900;letter-spacing:1.4px}
+.update-tag{padding:5px 8px;border:1px solid #9cebdc42;border-radius:99px;background:#9cebdc10;color:#aaf0dc}
+.update-current .update-tag{border-color:#ffe0a05c;background:#ffe0a012;color:#ffe0a0}
+.update-content h3{margin:10px 0 6px;color:#effffc;font-size:clamp(15px,2vw,19px);line-height:1.25}
+.update-content p{max-width:760px;margin:0;color:#a8c4cc;font-size:11px;line-height:1.75}
+.update-chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:12px}
+.update-chips span{padding:5px 8px;border:1px solid #a8e8e51b;border-radius:99px;background:#ffffff08;color:#b9d9d8;font-size:8px;font-weight:800}
+.updates-footer{display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin:20px 0 0 60px;color:#8dbdc1;font-size:8px;font-weight:900;letter-spacing:1.2px}
+.updates-footer b{margin-left:auto;color:#ffe0a0}
+.updates-live-dot{width:7px;height:7px;border-radius:50%;background:#9debd9;box-shadow:0 0 12px #9debd9;flex:0 0 auto}
+.pong-scene{overflow:visible}
+.pong-donut{width:78px;height:78px;border-width:14px;left:50%;top:50%;translate:-50% -50%;animation:donutSoftPulse 3s ease-in-out infinite;z-index:2}
+.pong-donut:before{inset:-13px;border-width:4px}
+.pong-donut span{font-size:20px}
+@keyframes donutSoftPulse{0%,100%{scale:1}50%{scale:1.045}}
+.pong-paddle{top:50%;height:66px;width:10px;translate:0 -50%;animation:paddleFollow 2.8s ease-in-out infinite}
+.pp-left{left:18%}
+.pp-right{right:18%;animation-delay:0s}
+@keyframes paddleFollow{0%,100%{translate:0 calc(-50% + 12px)}40%{translate:0 calc(-50% - 8px)}70%{translate:0 calc(-50% + 4px)}}
+.pong-ball{left:50%;top:50%;width:13px;height:13px;translate:-50% -50%;animation:pongRally 2.8s linear infinite}
+@keyframes pongRally{0%{translate:-84px -12px}20%{translate:-22px -34px}43%{translate:78px -8px}50%{translate:88px 3px}72%{translate:18px 30px}93%{translate:-76px 8px}100%{translate:-84px -12px}}
+.pong-line{top:12%;height:76%;opacity:.7}
+.pong-score{top:2%;font-size:13px}
+.pong-glint{animation:none;opacity:.8}
+.pro-pong-cover:hover .pong-ball{animation-duration:1.9s}
+.pro-pong-cover:hover .pong-donut{animation-duration:1.7s}
+@media(max-width:700px){.updates-section{padding:48px 0 54px}.updates-list{gap:10px}.update-entry{grid-template-columns:36px minmax(0,1fr);gap:9px}.updates-list:before{left:17px}.update-marker{width:35px;height:35px;border-radius:12px;font-size:15px}.update-content{padding:13px 12px;border-radius:14px}.update-content p{font-size:10px}.updates-footer{margin-left:45px;line-height:1.6}.updates-footer b{margin-left:0;flex-basis:100%}}
+@media(prefers-reduced-motion:reduce){.update-content,.pong-donut,.pong-paddle,.pong-ball{animation:none!important;transition:none!important}.pong-ball{translate:-50% -50%}}
+</style>
+</body></html>
+
